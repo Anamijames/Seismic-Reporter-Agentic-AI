@@ -163,7 +163,7 @@ class RetrievalBundle:
 
 _bundle: RetrievalBundle | None = None
 _bundle_stamp: tuple = ()
-_bundle_lock = threading.Lock()
+_bundle_lock = threading.RLock()
 
 
 def _index_stamp() -> tuple:

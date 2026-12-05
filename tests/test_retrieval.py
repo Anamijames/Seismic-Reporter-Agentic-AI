@@ -1,4 +1,6 @@
 """Retrieval tests: BM25, RRF and hybrid ranking without loading neural models."""
+import json
+
 import numpy as np
 
 from src import retrieval
@@ -68,3 +70,41 @@ def test_hybrid_search_fuses_dense_and_bm25(monkeypatch):
     assert result["diagnostics"]["dense_candidates"] == 2
     assert result["diagnostics"]["rerank_mode"] == "lexical-fallback"
     assert set(result["hits"][0]["scores"]) == {"dense", "bm25", "rrf"}
+
+
+def test_load_index_repairs_mismatch_with_reentrant_bundle_lock(monkeypatch, tmp_path):
+    index_path = tmp_path / "faiss.index"
+    bm25_path = tmp_path / "bm25.json"
+    docs_path = tmp_path / "docs.jsonl"
+
+    index = retrieval.faiss.IndexFlatL2(2)
+    index.add(np.zeros((1, 2), dtype="float32"))
+    retrieval.faiss.write_index(index, str(index_path))
+
+    docs = [{"id": "a", "text": "first"}, {"id": "b", "text": "second"}]
+    docs_path.write_text("".join(json.dumps(doc) + "\n" for doc in docs), encoding="utf-8")
+    bm25 = retrieval.BM25Index.build([doc["text"] for doc in docs])
+    bm25_path.write_text(json.dumps(bm25.to_dict()), encoding="utf-8")
+
+    monkeypatch.setattr(retrieval.config, "FAISS_INDEX_PATH", str(index_path))
+    monkeypatch.setattr(retrieval.config, "BM25_INDEX_PATH", str(bm25_path))
+    monkeypatch.setattr(retrieval.config, "DOCS_PATH", str(docs_path))
+    monkeypatch.setattr(retrieval.config, "MANIFEST_PATH", str(tmp_path / "manifest.json"))
+    monkeypatch.setattr(retrieval, "_bundle", None)
+    monkeypatch.setattr(retrieval, "_bundle_stamp", ())
+
+    def rebuild(repair_docs, provenance=None):
+        with retrieval._bundle_lock:
+            retrieval._bundle = retrieval.RetrievalBundle(
+                None,
+                repair_docs,
+                retrieval.BM25Index.build([doc["text"] for doc in repair_docs]),
+                {},
+            )
+        return str(tmp_path)
+
+    monkeypatch.setattr(retrieval, "build_index", rebuild)
+
+    bundle = retrieval.load_index()
+
+    assert bundle.doc_count == 2
