@@ -34,7 +34,8 @@ mlflow.db
 *.sqlite3
 
 # Streamlit
-.streamlit/
+.streamlit/*
+!.streamlit/config.toml
 .streamlit_config/
 
 # Jupyter
@@ -62,6 +63,7 @@ Pipfile.lock
 *.model
 faiss_index
 *.index
+!data/index/faiss.index
 
 # OS/editor files
 .DS_Store
@@ -75,3 +77,15 @@ Thumbs.db
 *~
 .project
 .pydevproject
+
+# Generated retrieval artifacts (rebuild with refresh_index())
+data/cache/
+data/runtime/
+
+# Tooling metadata
+.sixth/
+.freebuff/
+*.log
+
+# Local preview captures
+/screenshot*.png

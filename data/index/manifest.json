@@ -1,0 +1,16 @@
+{
+  "built_at": 1796470660,
+  "build_seconds": 1523.31,
+  "build_type": "full",
+  "doc_count": 10075,
+  "embed_model": "all-MiniLM-L6-v2",
+  "bm25": {
+    "k1": 1.5,
+    "b": 0.75,
+    "avgdl": 66.83
+  },
+  "provenance": {
+    "source": "repair",
+    "reason": "doc/vector mismatch"
+  }
+}

@@ -1,0 +1,4 @@
+# Optional extras for the evaluation notebook / LLM-judge runs.
+# The default suite in src/evaluate.py is deterministic and needs none of these.
+ragas>=0.1.9
+langchain-community>=0.2
