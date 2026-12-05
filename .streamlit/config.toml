@@ -1,2 +1,10 @@
+[theme]
+base = "light"
+primaryColor = "#006A4E"
+backgroundColor = "#FBF8EF"
+secondaryBackgroundColor = "#F0E7D4"
+textColor = "#173B2D"
+font = "sans serif"
+
 [server]
 fileWatcherType = "none"

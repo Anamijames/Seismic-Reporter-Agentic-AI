@@ -15,103 +15,129 @@ input/output guardrails, and a deterministic 60-question evaluation suite with d
 
 ## 1. Architecture
 
+### The idea in one picture
+
+The app turns public earthquake reports into a searchable reference shelf. When someone asks a
+question, it finds relevant reports, checks the response against its evidence, and shows the
+original USGS sources.
+
+In these pictures, **boxes are steps or stored information** and **arrows show what happens next**.
+
+```mermaid
+flowchart TD
+    FEED["USGS earthquake reports"] --> CLEAN["Organize each report into an event record"]
+    CLEAN --> SEARCH["Make two search routes<br/>meaning + matching words"]
+    QUESTION["Your question"] --> INPUTCHECK["Check that the question is safe and on topic"]
+    INPUTCHECK --> SEARCH
+    SEARCH --> MATCH["Select the most useful event records"]
+    MATCH --> TYPE{"Can the answer be calculated exactly?"}
+    TYPE -->|Yes| CALC["Calculate from event details"]
+    TYPE -->|No| EXPLAIN["Write an explanation using the records"]
+    CALC --> CHECK["Check the answer and attach its sources"]
+    EXPLAIN --> CHECK
+    CHECK --> RESULT["Show the answer with USGS links"]
+```
+
+**A few terms in everyday language:** meaning search finds reports that describe a similar idea;
+word search finds exact terms such as a place name; a re-ranker moves the most useful reports to
+the top. Safety checks block unrelated or unsafe questions and withhold answers that the evidence
+does not support.
+
+### Detailed system view
+
+This second diagram names the main software components. You can skip it and use the overview above
+if you only want to understand what the app does.
+
 ```mermaid
 flowchart LR
-    subgraph Feed["Realtime data"]
+    subgraph Feed["Earthquake data"]
         USGS["USGS KML feed<br/>all_month_age.kml<br/>(refresh 15 min)"]
-        PARSER["kml_feed.py<br/>namespace-aware KML parser<br/>+ description HTML extractor"]
+        PARSER["Prepare clean event records<br/>(kml_feed.py parser)"]
         DOCS[("Normalised documents<br/>data/usgs_docs.jsonl")]
-        USGS -->|"live fetch, cache fallback"| PARSER --> DOCS
+        USGS -->|"fetch live; use saved copy if needed"| PARSER --> DOCS
     end
 
-    subgraph Index["Hybrid index (data/index)"]
-        EMB["MiniLM-L6-v2<br/>dense embeddings"]
-        FAISS[("FAISS IndexFlatL2")]
-        BM25[("Okapi BM25<br/>inverted index")]
-        MANIFEST["manifest.json<br/>feed timestamp + build metrics"]
+    subgraph Index["Two ways to search (data/index)"]
+        EMB["Turn text into meaning signals<br/>(MiniLM embeddings)"]
+        FAISS[("Meaning search shelf<br/>(FAISS)")]
+        BM25[("Exact word search shelf<br/>(BM25)")]
+        MANIFEST["Build summary<br/>feed time + index details"]
         DOCS --> EMB --> FAISS
         DOCS --> BM25
         DOCS --> MANIFEST
     end
 
-    subgraph Query["Query path"]
-        Q["User question"] --> G1{"Input guard<br/>injection / toxic /<br/>out-of-scope"}
-        G1 -->|block| REFUSE["Refusal + guidance"]
-        G1 -->|allow| HYB["Hybrid retrieval"]
+    subgraph Query["Answer a question"]
+        Q["Your question"] --> G1{"Safety and topic check"}
+        G1 -->|not suitable| REFUSE["Explain what the app can answer"]
+        G1 -->|suitable| HYB["Find matching event reports"]
         FAISS --> HYB
         BM25 --> HYB
-        HYB --> RRF["Reciprocal Rank Fusion"]
-        RRF --> CE["Cross-encoder re-rank<br/>ms-marco-MiniLM-L-6"]
-        CE --> STATS["Analytics block<br/>counts / extremes / regions"]
+        HYB --> RRF["Combine the search results<br/>(Reciprocal Rank Fusion)"]
+        RRF --> CE["Rank the strongest matches<br/>(cross-encoder)"]
+        CE --> STATS["Summarize event details<br/>counts, extremes, regions"]
         STATS --> ROUTE{"Count or ranking<br/>question?"}
         ROUTE -->|yes| COMPUTED["Deterministic answer<br/>from metadata"]
-        ROUTE -->|no| PROMPT["Grounded prompt"]
-        COMPUTED --> ANSWER["Answer + cited events"]
-        PROMPT --> GROQ["Groq Chat Completions<br/>gpt-oss-20b"]
-        GROQ --> G2{"Output guard<br/>number + context grounding"}
+        ROUTE -->|no| PROMPT["Prepare an answer using the evidence"]
+        COMPUTED --> G2
+        PROMPT --> GROQ["Language model<br/>(Groq)"]
+        GROQ --> G2{"Check claims against the evidence"}
         G2 -->|unsupported| WITHHOLD["Withhold answer<br/>show sources"]
         G2 -->|grounded| ANSWER["Answer + cited events"]
     end
 ```
 
-### Index artefacts (what lands in `data/index/`)
+### What gets stored for searching
 
+Each earthquake is kept as a readable event record. The app builds two complementary search
+indexes from those records: one finds similar meaning, and the other matches exact words. A small
+build summary tracks when the indexes were created and which data they contain.
 ```mermaid
-erDiagram
-    MANIFEST ||--|| FAISS_INDEX : describes
-    MANIFEST ||--|| BM25_INDEX : describes
-    MANIFEST ||--|| DOCUMENTS : describes
-    MANIFEST {
-        int built_at
-        float build_seconds
-        int doc_count
-        string embed_model
-        string provenance_source
-        string feed_updated
-    }
-    DOCUMENTS {
-        string id PK
-        string text
-        string search_text
-        json meta
-    }
-    DOCUMENTS ||--|| FAISS_INDEX : "row n ↔ vector n"
-    DOCUMENTS ||--|| BM25_INDEX : "row n ↔ term freqs n"
-    DOCUMENTS {
-        float meta_mag
-        float meta_depth_km
-        string meta_time_utc
-        string meta_region
-        string meta_alert
-        int meta_tsunami
-        int meta_felt_reports
-    }
+flowchart LR
+    EVENTS["Event records<br/>place, time, magnitude, depth"] --> MEANING["Meaning index<br/>finds similar ideas"]
+    EVENTS --> WORDS["Keyword index<br/>finds matching words"]
+    BUILD["Build summary<br/>data source, event count, time built"] -. keeps track of .-> EVENTS
+    BUILD -. keeps track of .-> MEANING
+    BUILD -. keeps track of .-> WORDS
 ```
 
-### Request lifecycle
+The two indexes use the same event ordering, so a search result always points back to the right
+event record. In the repository, the event records live in `data/usgs_docs.jsonl`; the index files
+and build summary live in `data/index/`.
 
+### What happens when you ask a question
+
+Read each arrow as the next step the app takes. The system checks the question, searches for
+evidence, then either calculates an exact result or writes an explanation before returning sources.
 ```mermaid
 sequenceDiagram
-    participant U as User
-    participant UI as Streamlit UI
-    participant RAG as src/rag.py
-    participant RET as Hybrid retriever
-    participant GR as src/guardrails.py
-    participant LLM as Groq
+    participant U as You
+    participant UI as Chat screen
+    participant RAG as Answer service
+    participant RET as Search engine
+    participant GR as Safety and evidence checks
+    participant LLM as Language model
 
-    U->>UI: "How many quakes were M5+ this month?"
-    UI->>RAG: query_rag(question, k, rerank, guardrails)
-    RAG->>GR: check_input()
-    GR-->>RAG: allowed (in-scope)
-    RAG->>RET: dense top-30 + BM25 top-30
-    RET->>RET: RRF fusion → cross-encoder top-k
-    RET-->>RAG: hits + scores + rerank mode
-    RAG->>RAG: analytics.build_context() → dataset stats
-    RAG->>LLM: grounded prompt (evidence + stats)
-    LLM-->>RAG: draft answer
-    RAG->>GR: check_output(answer, context)
-    GR-->>RAG: grounded → return / unsupported → withhold
-    RAG-->>UI: answer, sources, diagnostics
+    U->>UI: Ask a question about recent earthquakes
+    UI->>RAG: Send the question and search settings
+    RAG->>GR: Check that the question is safe and on topic
+    alt Safe and on topic
+        GR-->>RAG: Continue to search
+        RAG->>RET: Find event reports by meaning and matching words
+        RET->>RET: Combine results and move the strongest matches to the top
+        RET-->>RAG: Return the best matching event reports
+        alt Exact count or ranking question
+            RAG->>RAG: Calculate directly from event details
+        else Question needs an explanation
+            RAG->>LLM: Request an explanation using only the reports
+            LLM-->>RAG: Return a draft explanation
+        end
+        RAG->>GR: Check the answer against the evidence
+        GR-->>RAG: Show a supported answer or withhold it
+        RAG-->>UI: Display the answer, source links, and status
+    else Unsafe or unrelated
+        GR-->>UI: Explain how to ask a supported question
+    end
 ```
 
 ---

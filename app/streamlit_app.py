@@ -55,65 +55,32 @@ if "show_about" not in st.session_state:
 # width, and the globe is a pure CSS/SVG animation (no JS, no external images),
 # which keeps the demo fast and fully offline-capable.
 APP_CSS = """
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
-
 :root {
-    --bg-1: #f2f7ff;
-    --bg-2: #e7f7f0;
-    --ink: #0f2334;
-    --muted: #4a6478;
-    --card: rgba(255, 255, 255, 0.82);
-    --card-strong: rgba(255, 255, 255, 0.95);
-    --border: rgba(15, 35, 52, 0.12);
-    --accent: #1f7ae0;
-    --accent-2: #12b886;
-    --accent-3: #f2a33c;
-    --glow: rgba(31, 122, 224, 0.28);
-    --footer-bg: rgba(255, 255, 255, 0.72);
-    --chat-bg: rgba(255, 255, 255, 0.86);
-}
-
-@media (prefers-color-scheme: dark) {
-    :root {
-        --bg-1: #0a1522;
-        --bg-2: #10222f;
-        --ink: #e8f1fa;
-        --muted: #a8bdd0;
-        --card: rgba(11, 23, 37, 0.78);
-        --card-strong: rgba(13, 27, 43, 0.92);
-        --border: rgba(168, 195, 222, 0.2);
-        --accent: #58b0ff;
-        --accent-2: #3ddc97;
-        --accent-3: #ffc266;
-        --glow: rgba(88, 176, 255, 0.32);
-        --footer-bg: rgba(7, 15, 25, 0.7);
-        --chat-bg: rgba(12, 25, 40, 0.82);
-    }
-}
-
-[data-theme="dark"] {
-    --bg-1: #0a1522;
-    --bg-2: #10222f;
-    --ink: #e8f1fa;
-    --muted: #a8bdd0;
-    --card: rgba(11, 23, 37, 0.78);
-    --card-strong: rgba(13, 27, 43, 0.92);
-    --border: rgba(168, 195, 222, 0.2);
-    --accent: #58b0ff;
-    --accent-2: #3ddc97;
-    --accent-3: #ffc266;
-    --glow: rgba(88, 176, 255, 0.32);
-    --footer-bg: rgba(7, 15, 25, 0.7);
-    --chat-bg: rgba(12, 25, 40, 0.82);
+    color-scheme: light;
+    --font-display: "Aptos Display", "Segoe UI", sans-serif;
+    --font-body: "Aptos", "Segoe UI", sans-serif;
+    --bg-1: #fbf8ef;
+    --bg-2: #f0e7d4;
+    --ink: #173b2d;
+    --muted: #52685b;
+    --card: rgba(255, 253, 246, 0.9);
+    --card-strong: rgba(255, 251, 240, 0.98);
+    --border: rgba(23, 59, 45, 0.16);
+    --accent: #006a4e;
+    --accent-2: #b68d40;
+    --accent-3: #789276;
+    --glow: rgba(0, 106, 78, 0.2);
+    --footer-bg: rgba(251, 248, 239, 0.96);
+    --chat-bg: rgba(255, 253, 246, 0.94);
 }
 
 html, body, .stApp { color: var(--ink); }
 
 .stApp {
     background:
-        radial-gradient(60vw 60vw at 12% -10%, rgba(31, 122, 224, 0.18), transparent 62%),
-        radial-gradient(52vw 52vw at 92% 4%, rgba(18, 184, 134, 0.16), transparent 58%),
-        radial-gradient(46vw 46vw at 50% 108%, rgba(242, 163, 60, 0.14), transparent 60%),
+        radial-gradient(60vw 60vw at 12% -10%, rgba(0, 106, 78, 0.13), transparent 62%),
+        radial-gradient(52vw 52vw at 92% 4%, rgba(120, 146, 118, 0.16), transparent 58%),
+        radial-gradient(46vw 46vw at 50% 108%, rgba(182, 141, 64, 0.12), transparent 60%),
         linear-gradient(180deg, var(--bg-1), var(--bg-2));
     background-attachment: fixed;
 }
@@ -126,9 +93,9 @@ html, body, .stApp { color: var(--ink); }
     z-index: 0;
     pointer-events: none;
     background:
-        radial-gradient(22vmax 22vmax at 30% 40%, rgba(31, 122, 224, 0.20), transparent 70%),
-        radial-gradient(20vmax 20vmax at 70% 60%, rgba(18, 184, 134, 0.18), transparent 70%),
-        radial-gradient(18vmax 18vmax at 50% 20%, rgba(242, 163, 60, 0.12), transparent 70%);
+        radial-gradient(22vmax 22vmax at 30% 40%, rgba(0, 106, 78, 0.15), transparent 70%),
+        radial-gradient(20vmax 20vmax at 70% 60%, rgba(120, 146, 118, 0.17), transparent 70%),
+        radial-gradient(18vmax 18vmax at 50% 20%, rgba(182, 141, 64, 0.11), transparent 70%);
     filter: blur(6px);
     animation: aurora 26s ease-in-out infinite alternate;
 }
@@ -137,7 +104,7 @@ section.main > div,
 [data-testid="stMainBlockContainer"] {
     max-width: 1080px;
     margin: 0 auto;
-    padding-bottom: 84px;
+    padding-bottom: 11rem;
     position: relative;
     z-index: 1;
 }
@@ -151,6 +118,7 @@ section.main > div,
     padding: clamp(1.1rem, 2.6vw, 2rem);
     margin: 0.4rem 0 1rem;
     border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
     border-radius: 22px;
     background: var(--card);
     backdrop-filter: blur(14px) saturate(1.1);
@@ -163,7 +131,7 @@ section.main > div,
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: var(--font-body);
     font-size: 0.72rem;
     font-weight: 600;
     letter-spacing: 0.14em;
@@ -179,13 +147,13 @@ section.main > div,
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: var(--accent-2);
-    box-shadow: 0 0 0 0 rgba(18, 184, 134, 0.55);
+    background: var(--accent);
+    box-shadow: 0 0 0 0 rgba(0, 106, 78, 0.45);
     animation: ping 2.1s ease-out infinite;
 }
 
 .hero h1 {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: var(--font-display);
     font-size: clamp(1.85rem, 4.4vw, 3.15rem);
     line-height: 1.03;
     letter-spacing: -0.035em;
@@ -193,7 +161,7 @@ section.main > div,
 }
 
 .hero h1 .grad {
-    background: linear-gradient(96deg, var(--accent), var(--accent-2) 45%, var(--accent-3) 80%, var(--accent));
+    background: linear-gradient(96deg, var(--accent), var(--accent-3) 45%, var(--accent-2) 80%, var(--accent));
     background-size: 280% auto;
     -webkit-background-clip: text;
     background-clip: text;
@@ -202,7 +170,7 @@ section.main > div,
 }
 
 .hero .lede {
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: var(--font-body);
     font-size: clamp(0.94rem, 1.25vw, 1.03rem);
     line-height: 1.62;
     color: var(--muted);
@@ -216,7 +184,7 @@ section.main > div,
     display: inline-flex;
     align-items: baseline;
     gap: 0.4rem;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: var(--font-body);
     font-size: 0.78rem;
     color: var(--muted);
     border: 1px solid var(--border);
@@ -227,7 +195,7 @@ section.main > div,
 }
 
 .chip b {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: var(--font-display);
     font-size: 0.9rem;
     color: var(--ink);
 }
@@ -249,7 +217,7 @@ section.main > div,
     border-radius: 50%;
     overflow: hidden;
     background:
-        radial-gradient(circle at 30% 24%, #6fbcff 0%, #2a6fbc 36%, #16425f 70%, #0a1f2f 100%);
+        radial-gradient(circle at 30% 24%, #9aae80 0%, #557852 36%, #244c3a 70%, #102d25 100%);
     box-shadow:
         inset -14px -10px 34px rgba(0, 0, 0, 0.55),
         inset 10px 8px 24px rgba(255, 255, 255, 0.10),
@@ -276,8 +244,8 @@ section.main > div,
     inset: 0;
     border-radius: 50%;
     background-image:
-        repeating-linear-gradient(90deg, rgba(180, 225, 255, 0.10) 0 1px, transparent 1px 26px),
-        repeating-linear-gradient(0deg, rgba(180, 225, 255, 0.10) 0 1px, transparent 1px 26px);
+        repeating-linear-gradient(90deg, rgba(244, 235, 213, 0.14) 0 1px, transparent 1px 26px),
+        repeating-linear-gradient(0deg, rgba(244, 235, 213, 0.14) 0 1px, transparent 1px 26px);
     mix-blend-mode: screen;
     opacity: 0.55;
     animation: grid-drift 42s linear infinite;
@@ -298,7 +266,7 @@ section.main > div,
     position: absolute;
     inset: -9%;
     border-radius: 50%;
-    border: 1px dashed rgba(31, 122, 224, 0.42);
+    border: 1px dashed rgba(226, 211, 171, 0.58);
     animation: orbit 22s linear infinite;
 }
 
@@ -319,7 +287,7 @@ section.main > div,
     bottom: -1.35rem;
     left: 50%;
     transform: translateX(-50%);
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: var(--font-body);
     font-size: 0.7rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -338,13 +306,13 @@ section.main > div,
 }
 
 .panel h3 {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: var(--font-display);
     margin: 0 0 0.6rem;
     font-size: 1.02rem;
 }
 
 .small-note {
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: var(--font-body);
     font-size: 0.9rem;
     color: var(--muted);
 }
@@ -360,14 +328,14 @@ section.main > div,
 
 .mini-stat span {
     display: block;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: var(--font-body);
     font-size: 0.68rem;
     letter-spacing: 0.07em;
     text-transform: uppercase;
     color: var(--muted);
 }
 
-.mini-stat b { font-family: 'Space Grotesk', sans-serif; font-size: 0.95rem; }
+.mini-stat b { font-family: var(--font-display); font-size: 0.95rem; }
 
 [data-testid="stChatMessage"] {
     background: var(--chat-bg);
@@ -377,7 +345,7 @@ section.main > div,
     animation: rise 380ms ease-out;
 }
 
-[data-testid="stChatInput"] textarea { font-family: 'IBM Plex Sans', sans-serif; }
+[data-testid="stChatInput"] textarea { font-family: var(--font-body); }
 
 .stButton > button, .stDownloadButton > button {
     border-radius: 12px;
@@ -392,16 +360,17 @@ section.main > div,
 }
 
 .footer {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 999;
-    padding: 8px 16px;
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 0.6rem;
+    margin: 1.5rem 0 0;
+    padding: 0.9rem 1rem;
     background: var(--footer-bg);
     border-top: 1px solid var(--border);
-    backdrop-filter: blur(10px);
-    font-family: 'IBM Plex Sans', sans-serif;
+    border-radius: 14px 14px 0 0;
+    font-family: var(--font-body);
     color: var(--muted);
     text-align: center;
     font-size: 0.85rem;
@@ -434,9 +403,9 @@ section.main > div,
 @keyframes orbit { to { transform: rotate(360deg); } }
 
 @keyframes ping {
-    0%   { box-shadow: 0 0 0 0 rgba(18, 184, 134, 0.55); }
-    70%  { box-shadow: 0 0 0 9px rgba(18, 184, 134, 0);  }
-    100% { box-shadow: 0 0 0 0 rgba(18, 184, 134, 0);    }
+    0%   { box-shadow: 0 0 0 0 rgba(0, 106, 78, 0.45); }
+    70%  { box-shadow: 0 0 0 9px rgba(0, 106, 78, 0);  }
+    100% { box-shadow: 0 0 0 0 rgba(0, 106, 78, 0);    }
 }
 
 @keyframes flow-text {
@@ -462,8 +431,13 @@ section.main > div,
     .chip { font-size: 0.74rem; padding: 0.28rem 0.6rem; }
     .globe-stage { width: min(62vw, 190px); }
     .mini-stats { grid-template-columns: 1fr; }
-    .footer { font-size: 0.78rem; padding: 6px 10px; }
-    [data-testid="stMainBlockContainer"] { padding-bottom: 96px; }
+    .footer { font-size: 0.78rem; padding: 0.8rem 0.65rem; }
+    [data-testid="stMainBlockContainer"] { padding-bottom: 13rem; }
+    [data-testid="stHorizontalBlock"] { flex-wrap: wrap; }
+    [data-testid="stHorizontalBlock"] [data-testid="stColumn"] {
+        flex: 1 1 100%;
+        min-width: 100%;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -519,12 +493,12 @@ def _globe_uri(docs: list[dict], max_points: int = 4200) -> str:
 
     path = "".join(f"M{x} {y}h6v6h-6z" for x, y in points)
     circles = "".join(
-        f'<circle cx="{x}" cy="{y}" r="{round(9.0 + (mag - 6.0) * 5.0, 1)}" fill="#ffc266"/>'
+        f'<circle cx="{x}" cy="{y}" r="{round(9.0 + (mag - 6.0) * 5.0, 1)}" fill="#e1bd70"/>'
         for x, y, mag in hot[:40]
     )
     svg = (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">'
-        f'<path fill="#c6ecff" opacity="0.9" d="{path}"/>{circles}</svg>'
+        f'<path fill="#f3ead6" opacity="0.92" d="{path}"/>{circles}</svg>'
     )
     return "data:image/svg+xml;charset=utf-8," + urllib.parse.quote(svg, safe="")
 
@@ -548,19 +522,19 @@ def _hero(status: dict) -> str:
         (f"{docs:,}" if isinstance(docs, int) else "—", "events indexed"),
         (status.get("feed_updated") or "—", "feed updated"),
         (f"{status.get('age_minutes', '—')} min", "index age"),
-        ("hybrid + rerank", "retrieval"),
+        ("meaning + keywords", "search methods"),
     ]
     chip_html = "".join(f'<span class="chip"><b>{value}</b>{label}</span>' for value, label in chips)
     globe = _globe_uri_cached(docs)
     map_layer = f'<div class="globe-map" style="background-image:url({globe})"></div>' if globe else ""
     return f"""
-    <section class="hero">
+    <header class="hero" aria-label="Seismic Reporter overview">
         <div class="hero-copy">
-            <span class="eyebrow"><span class="pulse-dot"></span>live · USGS KML feed</span>
+            <span class="eyebrow"><span class="pulse-dot"></span>recent earthquake reports · USGS</span>
             <h1>Seismic <span class="grad">Reporter</span></h1>
-            <p class="lede">Grounded answers over the last 30 days of global earthquakes — semantic
-            vectors fused with BM25, re-ranked by a cross-encoder, guarded on the way in and out,
-            and scored by a deterministic 60-question evaluation.</p>
+            <p class="lede">Ask a question in everyday words. Seismic Reporter searches recent
+            earthquake reports, checks the evidence, and explains its answer with links to the
+            original USGS events.</p>
             <div class="chips">{chip_html}</div>
         </div>
         <figure class="globe-stage">
@@ -572,7 +546,7 @@ def _hero(status: dict) -> str:
             </div>
             <figcaption class="globe-caption">epicenters · last 30 days</figcaption>
         </figure>
-    </section>
+    </header>
     """
 
 
@@ -580,25 +554,39 @@ _inject_styles()
 
 # --- Sidebar: retrieval controls, data freshness, evaluation -----------------
 with st.sidebar:
-    st.markdown("### Retrieval settings")
-    k_value = st.slider("Chunks to retrieve (k)", 1, 10, config.RETRIEVAL_K)
-    use_rerank = st.toggle("Cross-encoder re-ranking", value=config.RERANK_ENABLED)
-    use_guardrails = st.toggle("Guardrails", value=config.GUARDRAILS_ENABLED)
+    st.markdown("### Search settings")
+    k_value = st.slider(
+        "How many reports to search",
+        1,
+        10,
+        config.RETRIEVAL_K,
+        help="More reports can add context, while fewer keep answers focused.",
+    )
+    use_rerank = st.toggle(
+        "Improve result ordering",
+        value=config.RERANK_ENABLED,
+        help="Give the most relevant earthquake reports priority.",
+    )
+    use_guardrails = st.toggle(
+        "Safety and evidence checks",
+        value=config.GUARDRAILS_ENABLED,
+        help="Block unrelated questions and avoid unsupported answers.",
+    )
 
     status = index_status()
-    st.markdown("### Data freshness")
+    st.markdown("### Data updates")
     st.html(
         f"""
         <div class="mini-stats">
-            <div class="mini-stat"><span>documents</span><b>{status.get('doc_count') or '—'}</b></div>
-            <div class="mini-stat"><span>source</span><b>{(status.get('source') or '—').title()}</b></div>
-            <div class="mini-stat"><span>feed updated</span><b>{status.get('feed_updated') or '—'}</b></div>
-            <div class="mini-stat"><span>index age</span><b>{status.get('age_minutes')} min</b></div>
+            <div class="mini-stat"><span>earthquake reports</span><b>{status.get('doc_count') or '—'}</b></div>
+            <div class="mini-stat"><span>data source</span><b>{(status.get('source') or '—').title()}</b></div>
+            <div class="mini-stat"><span>latest feed update</span><b>{status.get('feed_updated') or '—'}</b></div>
+            <div class="mini-stat"><span>search data age</span><b>{status.get('age_minutes')} min</b></div>
         </div>
         """
     )
-    if st.button("Refresh live feed + rebuild index", use_container_width=True):
-        with st.spinner("Fetching the newest USGS KML feed and rebuilding both indexes..."):
+    if st.button("Update earthquake data", use_container_width=True):
+        with st.spinner("Fetching the latest USGS reports and preparing search..."):
             try:
                 fresh = refresh_index()
                 st.success(
@@ -608,27 +596,27 @@ with st.sidebar:
             except Exception as exc:
                 st.error(f"Refresh failed: {exc}")
 
-    st.markdown("### Evaluation")
+    st.markdown("### Answer quality")
     report_path = config.EVAL_REPORT_PATH
     if os.path.exists(report_path):
         with open(report_path, "r", encoding="utf-8") as handle:
             saved_report = json.load(handle)
         metrics = saved_report.get("metrics", {})
         st.caption(
-            f"Last run: {saved_report.get('n_questions')} questions | faithfulness "
+            f"Latest check: {saved_report.get('n_questions')} questions | source support "
             f"{metrics.get('faithfulness')} | relevance {metrics.get('answer_relevance')} | "
-            f"recall {metrics.get('context_recall')}"
+            f"evidence coverage {metrics.get('context_recall')}"
         )
-    if st.button("Run 10-question smoke evaluation", use_container_width=True):
+    if st.button("Run a quick check (10 questions)", use_container_width=True):
         from src.evaluate import run_eval
 
-        with st.spinner("Running retrieval-only evaluation (no LLM cost)..."):
+        with st.spinner("Checking answers against the event records (no AI API cost)..."):
             try:
                 report = run_eval(limit=10, generator="extractive")
                 st.success(
-                    f"faithfulness {report['metrics']['faithfulness']} | "
+                    f"source support {report['metrics']['faithfulness']} | "
                     f"relevance {report['metrics']['answer_relevance']} | "
-                    f"recall {report['metrics']['context_recall']}"
+                    f"evidence coverage {report['metrics']['context_recall']}"
                 )
             except Exception as exc:
                 st.error(f"Evaluation failed: {exc}")
@@ -639,8 +627,8 @@ st.html(_hero(index_status()))
 toolbar_left, toolbar_right = st.columns([0.7, 0.3], vertical_alignment="center")
 with toolbar_left:
     st.markdown(
-        "<p class='small-note'>Ask about magnitude, region, depth or tsunami flags — every answer "
-        "cites the events it used.</p>",
+        "<p class='small-note'>Ask about earthquake size, location, depth, or tsunami alerts. "
+        "Every answer links to the reports it uses.</p>",
         unsafe_allow_html=True,
     )
 with toolbar_right:
@@ -651,11 +639,11 @@ if st.session_state.show_about:
         """
         <section class="panel">
             <h3>How it works</h3>
-            <ul style="margin:0; padding-left:1.1rem; color:var(--muted); font-family:'IBM Plex Sans', sans-serif; line-height:1.75;">
-                <li><strong>Realtime ingestion:</strong> the USGS all-month KML feed (the same file bundled in the repo) is parsed into structured event records.</li>
-                <li><strong>Hybrid retrieval:</strong> FAISS dense vectors and Okapi BM25 are fused with Reciprocal Rank Fusion, then re-ranked by a cross-encoder.</li>
-                <li><strong>Guardrails:</strong> prompt-injection, toxic and out-of-scope inputs are blocked; answers with unsupported numbers are withheld.</li>
-                <li><strong>Evaluation:</strong> 60 deterministic question/context pairs score faithfulness, answer relevance and context recall.</li>
+            <ul style="margin:0; padding-left:1.1rem; color:var(--muted); font-family:var(--font-body); line-height:1.75;">
+                <li><strong>Up-to-date reports:</strong> recent earthquake details come from the USGS and are organized for searching.</li>
+                <li><strong>Thorough search:</strong> the app looks for both similar meanings and matching words, then puts the best reports first.</li>
+                <li><strong>Careful answers:</strong> unrelated questions are declined, and claims that the reports cannot support are withheld.</li>
+                <li><strong>Quality checks:</strong> a fixed set of sample questions checks that answers match their sources.</li>
             </ul>
         </section>
         """
@@ -682,8 +670,8 @@ if not os.getenv("GROQ_API_KEY"):
     st.error("GROQ_API_KEY is not configured. Set it in Streamlit Cloud secrets or environment variables.")
 
 st.markdown(
-    "<p class='small-note'>Try: “Which earthquake was the strongest this month?”, "
-    "“How many quakes were above magnitude 5?”, “Did the Alaska tsunami flag trigger?”</p>",
+    "<p class='small-note'>Try: “Which earthquake had the highest magnitude?”, "
+    "“How many quakes exceeded magnitude 5?”, “Was a tsunami warning issued for Alaska?”</p>",
     unsafe_allow_html=True,
 )
 
@@ -715,14 +703,14 @@ for turn in st.session_state.chat_history:
             f"{diagnostics.get('latency_ms', '?')} ms · {retrieval.get('returned', 0)} chunks"
         )
 
-question = st.chat_input("Ask about recent seismic activity...")
+question = st.chat_input("Ask in plain language about recent earthquakes...")
 if question and question.strip():
     if not os.getenv("GROQ_API_KEY"):
         st.error("Set GROQ_API_KEY in Streamlit secrets or environment variables.")
     else:
         with st.chat_message("user"):
             st.write(question)
-        with st.spinner("Retrieving with hybrid search, re-ranking, then generating..."):
+        with st.spinner("Searching earthquake reports and preparing a sourced answer..."):
             result = query_rag(
                 question,
                 k=k_value,
@@ -746,9 +734,10 @@ if question and question.strip():
 
 st.html(
     f"""
-    <div class="footer">
-        &copy; {datetime.now().year} {AUTHOR_NAME} ·
-        <a href="{REPO_URL}" target="_blank" rel="noopener">GitHub repository</a>
-    </div>
+    <footer class="footer">
+        <span>Global earthquake insights · Source: USGS</span>
+        <span>&copy; {datetime.now().year} {AUTHOR_NAME}</span>
+        <a href="{REPO_URL}" target="_blank" rel="noopener">View the project on GitHub</a>
+    </footer>
     """
 )
