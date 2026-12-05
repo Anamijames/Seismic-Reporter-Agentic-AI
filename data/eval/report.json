@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-12-05T05:58:46.695569+00:00",
-  "generator": "groq",
-  "n_questions": 60,
+  "generated_at": "2026-12-05T12:41:56.570089+00:00",
+  "generator": "extractive",
+  "n_questions": 10,
   "k": 5,
   "rerank": true,
   "guardrails": true,
-  "answered": 60,
+  "answered": 10,
   "error_count": 0,
   "blocked_count": 0,
   "metrics": {
     "faithfulness": 1.0,
-    "answer_relevance": 0.75,
-    "context_recall": 0.975
+    "answer_relevance": 0.749,
+    "context_recall": 0.675
   },
   "latency_ms": {
-    "mean": 4965.4,
-    "p95": 10217.4
+    "mean": 20410.5,
+    "p95": 1473.4
   },
   "by_type": {
     "aggregate_count": {
@@ -33,13 +33,13 @@
     "aggregate_region": {
       "n": 1,
       "faithfulness": 1.0,
-      "answer_relevance": 0.672,
+      "answer_relevance": 0.658,
       "context_recall": 0.5
     },
     "aggregate_shallow": {
       "n": 1,
       "faithfulness": 1.0,
-      "answer_relevance": 0.794,
+      "answer_relevance": 0.772,
       "context_recall": 0.0
     },
     "aggregate_strongest": {
@@ -49,37 +49,37 @@
       "context_recall": 1.0
     },
     "depth_lookup": {
-      "n": 11,
+      "n": 1,
       "faithfulness": 1.0,
-      "answer_relevance": 0.758,
-      "context_recall": 1.0
+      "answer_relevance": 0.746,
+      "context_recall": 0.25
     },
     "magnitude_lookup": {
-      "n": 11,
+      "n": 1,
       "faithfulness": 1.0,
-      "answer_relevance": 0.757,
-      "context_recall": 1.0
+      "answer_relevance": 0.795,
+      "context_recall": 0.0
     },
     "pager_alert": {
-      "n": 11,
+      "n": 1,
       "faithfulness": 1.0,
-      "answer_relevance": 0.736,
+      "answer_relevance": 0.694,
       "context_recall": 1.0
     },
     "time_lookup": {
-      "n": 11,
+      "n": 1,
       "faithfulness": 1.0,
-      "answer_relevance": 0.71,
+      "answer_relevance": 0.806,
       "context_recall": 1.0
     },
     "tsunami_check": {
-      "n": 11,
+      "n": 1,
       "faithfulness": 1.0,
-      "answer_relevance": 0.793,
+      "answer_relevance": 0.802,
       "context_recall": 1.0
     }
   },
-  "failure_count": 1,
+  "failure_count": 3,
   "failures": [
     {
       "id": "qa-005",
@@ -88,14 +88,52 @@
       "metrics": {
         "context_recall": 0.0,
         "faithfulness": 1.0,
-        "answer_relevance": 0.794
+        "answer_relevance": 0.772
       },
       "source_ids": [
-        "aka2026wgcxyc",
-        "aka2026wnfdnx",
-        "us6000uccd",
-        "us7000tx0v",
-        "av94499158"
+        "aka2026wuzknm",
+        "us7000tynx",
+        "aka2026xrbmby",
+        "us7000tykk",
+        "us6000ud8r"
+      ],
+      "blocked": false,
+      "error": null
+    },
+    {
+      "id": "qa-006",
+      "type": "magnitude_lookup",
+      "question": "What was the magnitude of earthquake us6000uee5 near 295 km ESE of Attu Station, Alaska?",
+      "metrics": {
+        "context_recall": 0.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 0.795
+      },
+      "source_ids": [
+        "aka2026xytmon",
+        "us6000ufij",
+        "aka2026xvzjiv",
+        "aka2026xvyolw",
+        "aka2026xsqmjv"
+      ],
+      "blocked": false,
+      "error": null
+    },
+    {
+      "id": "qa-008",
+      "type": "depth_lookup",
+      "question": "How deep was earthquake us6000uee5 near 295 km ESE of Attu Station, Alaska?",
+      "metrics": {
+        "context_recall": 0.25,
+        "faithfulness": 1.0,
+        "answer_relevance": 0.746
+      },
+      "source_ids": [
+        "aka2026xytmon",
+        "us6000ufij",
+        "us6000ueyt",
+        "aka2026xsqmjv",
+        "aka2026xxflgg"
       ],
       "blocked": false,
       "error": null
@@ -111,9 +149,16 @@
       "source_ids": [
         "us7000ty7b",
         "us7000tyil",
-        "us6000uesn",
-        "us6000udua",
-        "us6000uc8g"
+        "us6000uei0",
+        "us7000tyfh",
+        "us6000ue76"
+      ],
+      "retrieved_contexts": [
+        "Earthquake us7000ty7b: M 5.0 - West Chile Rise\nMagnitude: 5.0\nLocation: West Chile Rise (36.468\u00b0S, 97.887\u00b0W)\nRegion: West Chile Rise\nTime: 2026-11-14 06:33:19 UTC\nDepth: 10.0 km\nPAGER alert level: not issued\nShakeMap max intensity: not issued\nDYFI felt reports: none reported\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/us7000ty7b",
+        "Earthquake us7000tyil: M 5.0 - 68 km S of Sarangani, Philippines\nMagnitude: 5.0\nLocation: 68 km S of Sarangani, Philippines (4.784\u00b0N, 125.427\u00b0E)\nRegion: Philippines\nTime: 2026-11-16 07:14:14 UTC\nDepth: 10.0 km\nPAGER alert level: not issued\nShakeMap max intensity: not issued\nDYFI felt reports: none reported\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/us7000tyil",
+        "Earthquake us6000uei0: M 5.0 - 275 km ESE of Attu Station, Alaska\nMagnitude: 5.0\nLocation: 275 km ESE of Attu Station, Alaska (52.176\u00b0N, 177.099\u00b0E)\nRegion: Alaska\nTime: 2026-11-30 13:00:00 UTC\nDepth: 10.0 km\nPAGER alert level: green\nShakeMap max intensity: IV\nDYFI felt reports: none reported\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/us6000uei0",
+        "Earthquake us7000tyfh: M 5.0 - 74 km N of P\u0101r\u016bn, Afghanistan\nMagnitude: 5.0\nLocation: 74 km N of P\u0101r\u016bn, Afghanistan (36.095\u00b0N, 70.950\u00b0E)\nRegion: Afghanistan\nTime: 2026-11-15 17:48:36 UTC\nDepth: 100.7 km\nPAGER alert level: not issued\nShakeMap max intensity: not issued\nDYFI felt reports: none reported\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/us7000tyfh",
+        "Earthquake us6000ue76: M 5.0 - 174 km NW of Tobelo, Indonesia\nMagnitude: 5.0\nLocation: 174 km NW of Tobelo, Indonesia (2.882\u00b0N, 126.934\u00b0E)\nRegion: Indonesia\nTime: 2026-11-28 21:12:46 UTC\nDepth: 35.7 km\nPAGER alert level: not issued\nShakeMap max intensity: not issued\nDYFI felt reports: none reported\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue76"
       ],
       "metrics": {
         "context_recall": 1.0,
@@ -123,7 +168,7 @@
       "answer_path": "analytics:count_magnitude",
       "blocked": false,
       "error": null,
-      "latency_ms": 52315.8
+      "latency_ms": 198151.8
     },
     {
       "id": "qa-002",
@@ -138,6 +183,13 @@
         "us6000ucfm",
         "us6000ue3p"
       ],
+      "retrieved_contexts": [
+        "Earthquake us6000uee5: M 7.4 - 295 km ESE of Attu Station, Alaska\nMagnitude: 7.4\nLocation: 295 km ESE of Attu Station, Alaska (51.769\u00b0N, 177.149\u00b0E)\nRegion: Alaska\nTime: 2026-11-30 03:07:41 UTC\nDepth: 10.0 km\nPAGER alert level: green\nShakeMap max intensity: VIII\nDYFI felt reports: 24 (max intensity IV)\nTsunami flag: yes\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/us6000uee5",
+        "Earthquake us6000uei4: M 6.8 - 4 km ESE of Nueva Palestina, Mexico\nMagnitude: 6.8\nLocation: 4 km ESE of Nueva Palestina, Mexico (16.475\u00b0N, 93.598\u00b0W)\nRegion: Mexico\nTime: 2026-11-30 13:36:01 UTC\nDepth: 138.6 km\nPAGER alert level: green\nShakeMap max intensity: V\nDYFI felt reports: 175 (max intensity V)\nTsunami flag: yes\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/us6000uei4",
+        "Earthquake us6000ucij: M 6.8 - 105 km NE of Lospalos, Timor Leste\nMagnitude: 6.8\nLocation: 105 km NE of Lospalos, Timor Leste (7.732\u00b0S, 127.541\u00b0E)\nRegion: Timor Leste\nTime: 2026-11-21 09:42:09 UTC\nDepth: 132.1 km\nPAGER alert level: green\nShakeMap max intensity: V\nDYFI felt reports: 41 (max intensity IV)\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/us6000ucij",
+        "Earthquake us6000ucfm: M 6.7 - 7 km ENE of Carhuamayo, Peru\nMagnitude: 6.7\nLocation: 7 km ENE of Carhuamayo, Peru (10.889\u00b0S, 75.966\u00b0W)\nRegion: Peru\nTime: 2026-11-21 00:09:21 UTC\nDepth: 125.0 km\nPAGER alert level: green\nShakeMap max intensity: V\nDYFI felt reports: 150 (max intensity VI)\nTsunami flag: yes\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/us6000ucfm",
+        "Earthquake us6000ue3p: M 6.7 - 62 km NNW of Yelizovo, Russia\nMagnitude: 6.7\nLocation: 62 km NNW of Yelizovo, Russia (53.705\u00b0N, 157.993\u00b0E)\nRegion: Russia\nTime: 2026-11-28 13:15:07 UTC\nDepth: 191.0 km\nPAGER alert level: green\nShakeMap max intensity: IV\nDYFI felt reports: none reported\nTsunami flag: yes\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue3p"
+      ],
       "metrics": {
         "context_recall": 1.0,
         "faithfulness": 1.0,
@@ -146,30 +198,37 @@
       "answer_path": "analytics:strongest earthquake",
       "blocked": false,
       "error": null,
-      "latency_ms": 137.9
+      "latency_ms": 172.0
     },
     {
       "id": "qa-003",
       "type": "aggregate_region",
       "question": "Which region had the most earthquakes this month?",
       "ground_truth": "Alaska with 3322 events",
-      "answer": "Alaska recorded the most earthquakes with 3754 events, ahead of CA (2881), Texas (646), Utah (452).",
+      "answer": "Alaska recorded the most earthquakes with 3747 events, ahead of CA (2872), Texas (643), Utah (438).",
       "source_ids": [
         "us7000ty08",
-        "us7000txzq",
         "us7000tytd",
-        "us6000ucxv",
-        "us6000uf1y"
+        "us7000ty02",
+        "us6000uc8p",
+        "us7000tz28"
+      ],
+      "retrieved_contexts": [
+        "Earthquake us7000ty08: M 4.2 - Fiji region\nMagnitude: 4.2\nLocation: Fiji region (20.657\u00b0S, 178.900\u00b0W)\nRegion: Fiji region\nTime: 2026-11-05 17:26:53 UTC\nDepth: 567.8 km\nPAGER alert level: not issued\nShakeMap max intensity: not issued\nDYFI felt reports: none reported\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/us7000ty08",
+        "Earthquake us7000tytd: M 4.3 - Fiji region\nMagnitude: 4.3\nLocation: Fiji region (18.481\u00b0S, 177.826\u00b0W)\nRegion: Fiji region\nTime: 2026-11-17 16:43:14 UTC\nDepth: 593.7 km\nPAGER alert level: not issued\nShakeMap max intensity: not issued\nDYFI felt reports: none reported\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/us7000tytd",
+        "Earthquake us7000ty02: M 4.2 - Fiji region\nMagnitude: 4.2\nLocation: Fiji region (21.166\u00b0S, 179.232\u00b0W)\nRegion: Fiji region\nTime: 2026-11-05 20:48:10 UTC\nDepth: 613.8 km\nPAGER alert level: not issued\nShakeMap max intensity: not issued\nDYFI felt reports: none reported\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/us7000ty02",
+        "Earthquake us6000uc8p: M 4.4 - Fiji region\nMagnitude: 4.4\nLocation: Fiji region (19.436\u00b0S, 178.013\u00b0W)\nRegion: Fiji region\nTime: 2026-11-20 10:52:55 UTC\nDepth: 622.4 km\nPAGER alert level: not issued\nShakeMap max intensity: not issued\nDYFI felt reports: none reported\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/us6000uc8p",
+        "Earthquake us7000tz28: M 4.3 - 165 km ENE of Chara, Russia\nMagnitude: 4.3\nLocation: 165 km ENE of Chara, Russia (57.641\u00b0N, 120.647\u00b0E)\nRegion: Russia\nTime: 2026-11-10 16:18:39 UTC\nDepth: 10.0 km\nPAGER alert level: not issued\nShakeMap max intensity: not issued\nDYFI felt reports: none reported\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/us7000tz28"
       ],
       "metrics": {
         "context_recall": 0.5,
         "faithfulness": 1.0,
-        "answer_relevance": 0.672
+        "answer_relevance": 0.658
       },
       "answer_path": "analytics:top_region",
       "blocked": false,
       "error": null,
-      "latency_ms": 1298.1
+      "latency_ms": 1473.4
     },
     {
       "id": "qa-004",
@@ -184,6 +243,13 @@
         "us6000uc8p",
         "us7000ty02"
       ],
+      "retrieved_contexts": [
+        "Earthquake us6000ucxy: M 4.5 - Vanuatu region\nMagnitude: 4.5\nLocation: Vanuatu region (13.703\u00b0S, 170.871\u00b0E)\nRegion: Vanuatu region\nTime: 2026-11-23 09:35:10 UTC\nDepth: 651.7 km\nPAGER alert level: not issued\nShakeMap max intensity: not issued\nDYFI felt reports: none reported\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/us6000ucxy",
+        "Earthquake us7000tz1t: M 4.2 - 179 km E of Levuka, Fiji\nMagnitude: 4.2\nLocation: 179 km E of Levuka, Fiji (17.986\u00b0S, 178.994\u00b0W)\nRegion: Fiji\nTime: 2026-11-10 01:34:12 UTC\nDepth: 628.4 km\nPAGER alert level: not issued\nShakeMap max intensity: not issued\nDYFI felt reports: none reported\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/us7000tz1t",
+        "Earthquake us7000tyie: M 4.3 - 124 km NE of Quiaca, Peru\nMagnitude: 4.3\nLocation: 124 km NE of Quiaca, Peru (13.606\u00b0S, 68.570\u00b0W)\nRegion: Peru\nTime: 2026-11-16 06:47:34 UTC\nDepth: 626.5 km\nPAGER alert level: not issued\nShakeMap max intensity: not issued\nDYFI felt reports: none reported\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/us7000tyie",
+        "Earthquake us6000uc8p: M 4.4 - Fiji region\nMagnitude: 4.4\nLocation: Fiji region (19.436\u00b0S, 178.013\u00b0W)\nRegion: Fiji region\nTime: 2026-11-20 10:52:55 UTC\nDepth: 622.4 km\nPAGER alert level: not issued\nShakeMap max intensity: not issued\nDYFI felt reports: none reported\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/us6000uc8p",
+        "Earthquake us7000ty02: M 4.2 - Fiji region\nMagnitude: 4.2\nLocation: Fiji region (21.166\u00b0S, 179.232\u00b0W)\nRegion: Fiji region\nTime: 2026-11-05 20:48:10 UTC\nDepth: 613.8 km\nPAGER alert level: not issued\nShakeMap max intensity: not issued\nDYFI felt reports: none reported\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/us7000ty02"
+      ],
       "metrics": {
         "context_recall": 1.0,
         "faithfulness": 1.0,
@@ -192,99 +258,127 @@
       "answer_path": "analytics:deepest earthquake",
       "blocked": false,
       "error": null,
-      "latency_ms": 174.6
+      "latency_ms": 199.5
     },
     {
       "id": "qa-005",
       "type": "aggregate_shallow",
       "question": "How many earthquakes this month were shallower than 70 km?",
       "ground_truth": "8519 events",
-      "answer": "9136 earthquakes between 2026-11-05 and 2026-12-05 were shallower than 70 km (out of 10108 events).",
+      "answer": "9104 earthquakes between 2026-11-05 and 2026-12-05 were shallower than 70 km (out of 10075 events).",
       "source_ids": [
-        "aka2026wgcxyc",
-        "aka2026wnfdnx",
-        "us6000uccd",
-        "us7000tx0v",
-        "av94499158"
+        "aka2026wuzknm",
+        "us7000tynx",
+        "aka2026xrbmby",
+        "us7000tykk",
+        "us6000ud8r"
+      ],
+      "retrieved_contexts": [
+        "Earthquake aka2026wuzknm: M 1.6 - 97 km S of McCarthy, Alaska\nMagnitude: 1.6\nLocation: 97 km S of McCarthy, Alaska (60.561\u00b0N, 142.708\u00b0W)\nRegion: Alaska\nTime: 2026-11-18 01:11:48 UTC\nDepth: 24.0 km\nPAGER alert level: not issued\nShakeMap max intensity: not issued\nDYFI felt reports: none reported\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/aka2026wuzknm",
+        "Earthquake us7000tynx: M 4.4 - 139 km WSW of Tual, Indonesia\nMagnitude: 4.4\nLocation: 139 km WSW of Tual, Indonesia (6.090\u00b0S, 131.578\u00b0E)\nRegion: Indonesia\nTime: 2026-11-16 22:17:33 UTC\nDepth: 35.0 km\nPAGER alert level: not issued\nShakeMap max intensity: not issued\nDYFI felt reports: none reported\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/us7000tynx",
+        "Earthquake aka2026xrbmby: M 2.8 - 94 km SSE of Sand Point, Alaska\nMagnitude: 2.8\nLocation: 94 km SSE of Sand Point, Alaska (54.543\u00b0N, 159.986\u00b0W)\nRegion: Alaska\nTime: 2026-11-30 00:05:16 UTC\nDepth: 15.8 km\nPAGER alert level: not issued\nShakeMap max intensity: not issued\nDYFI felt reports: none reported\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrbmby",
+        "Earthquake us7000tykk: M 4.8 - 28 km SW of Changuillo, Peru\nMagnitude: 4.8\nLocation: 28 km SW of Changuillo, Peru (14.836\u00b0S, 75.423\u00b0W)\nRegion: Peru\nTime: 2026-11-16 16:23:18 UTC\nDepth: 39.1 km\nPAGER alert level: not issued\nShakeMap max intensity: not issued\nDYFI felt reports: 1 (max intensity III)\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/us7000tykk",
+        "Earthquake us6000ud8r: M 4.2 - 155 km N of Caluula, Somalia\nMagnitude: 4.2\nLocation: 155 km N of Caluula, Somalia (13.371\u00b0N, 50.672\u00b0E)\nRegion: Somalia\nTime: 2026-11-16 22:17:24 UTC\nDepth: 10.0 km\nPAGER alert level: not issued\nShakeMap max intensity: not issued\nDYFI felt reports: none reported\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/us6000ud8r"
       ],
       "metrics": {
         "context_recall": 0.0,
         "faithfulness": 1.0,
-        "answer_relevance": 0.794
+        "answer_relevance": 0.772
       },
       "answer_path": "analytics:count_depth",
       "blocked": false,
       "error": null,
-      "latency_ms": 1367.4
+      "latency_ms": 736.3
     },
     {
       "id": "qa-006",
       "type": "magnitude_lookup",
       "question": "What was the magnitude of earthquake us6000uee5 near 295 km ESE of Attu Station, Alaska?",
       "ground_truth": "M7.4",
-      "answer": "The earthquake with id\u202fus6000uee5 had a magnitude of\u202fM\u202f7.4 (us6000uee5).",
+      "answer": "Earthquake aka2026xytmon: M 3.5 - 295 km ESE of Attu Station, Alaska; Magnitude: 3.5; Location: 295 km ESE of Attu Station, Alaska (51.853\u00b0N, 177.209\u00b0E); Region: Alaska; Time: 2026-12-04 04:03:24 UTC; Depth: 10.2 km.",
       "source_ids": [
-        "us6000uee5",
-        "us6000ueh8",
-        "aka2026xsceyh",
         "aka2026xytmon",
-        "aka2026xryohn"
+        "us6000ufij",
+        "aka2026xvzjiv",
+        "aka2026xvyolw",
+        "aka2026xsqmjv"
+      ],
+      "retrieved_contexts": [
+        "Earthquake aka2026xytmon: M 3.5 - 295 km ESE of Attu Station, Alaska\nMagnitude: 3.5\nLocation: 295 km ESE of Attu Station, Alaska (51.853\u00b0N, 177.209\u00b0E)\nRegion: Alaska\nTime: 2026-12-04 04:03:24 UTC\nDepth: 10.2 km\nPAGER alert level: not issued\nShakeMap max intensity: not issued\nDYFI felt reports: none reported\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xytmon",
+        "Earthquake us6000ufij: M 3.2 - 278 km ESE of Attu Station, Alaska\nMagnitude: 3.2\nLocation: 278 km ESE of Attu Station, Alaska (52.173\u00b0N, 177.143\u00b0E)\nRegion: Alaska\nTime: 2026-12-03 13:49:09 UTC\nDepth: 10.0 km\nPAGER alert level: not issued\nShakeMap max intensity: not issued\nDYFI felt reports: none reported\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufij",
+        "Earthquake aka2026xvzjiv: M 3.5 - 273 km ESE of Attu Station, Alaska\nMagnitude: 3.5\nLocation: 273 km ESE of Attu Station, Alaska (51.905\u00b0N, 176.898\u00b0E)\nRegion: Alaska\nTime: 2026-12-02 16:00:40 UTC\nDepth: 5.0 km\nPAGER alert level: not issued\nShakeMap max intensity: not issued\nDYFI felt reports: none reported\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xvzjiv",
+        "Earthquake aka2026xvyolw: M 3.5 - 285 km ESE of Attu Station, Alaska\nMagnitude: 3.5\nLocation: 285 km ESE of Attu Station, Alaska (51.731\u00b0N, 176.961\u00b0E)\nRegion: Alaska\nTime: 2026-12-02 15:36:35 UTC\nDepth: 9.1 km\nPAGER alert level: not issued\nShakeMap max intensity: not issued\nDYFI felt reports: none reported\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xvyolw",
+        "Earthquake aka2026xsqmjv: M 3.4 - 274 km ESE of Attu Station, Alaska\nMagnitude: 3.4\nLocation: 274 km ESE of Attu Station, Alaska (51.805\u00b0N, 176.834\u00b0E)\nRegion: Alaska\nTime: 2026-11-30 20:35:21 UTC\nDepth: 1.6 km\nPAGER alert level: not issued\nShakeMap max intensity: not issued\nDYFI felt reports: none reported\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsqmjv"
       ],
       "metrics": {
-        "context_recall": 1.0,
+        "context_recall": 0.0,
         "faithfulness": 1.0,
-        "answer_relevance": 0.696
+        "answer_relevance": 0.795
       },
-      "answer_path": "llm",
+      "answer_path": "retrieval_only",
       "blocked": false,
       "error": null,
-      "latency_ms": 2495.9
+      "latency_ms": 532.4
     },
     {
       "id": "qa-007",
       "type": "time_lookup",
       "question": "When did earthquake us6000uee5 (M7.4, near 295 km ESE of Attu Station, Alaska) occur?",
       "ground_truth": "2026-11-30 03:07:41 UTC",
-      "answer": "Earthquake us6000uee5 (M\u202f7.4) occurred on 2026\u201111\u201130 at\u202f03:07:41\u202fUTC (us6000uee5).",
+      "answer": "Earthquake us6000uee5: M 7.4 - 295 km ESE of Attu Station, Alaska; Magnitude: 7.4; Location: 295 km ESE of Attu Station, Alaska (51.769\u00b0N, 177.149\u00b0E); Region: Alaska; Time: 2026-11-30 03:07:41 UTC; Depth: 10.0 km.",
       "source_ids": [
         "us6000uee5",
-        "us6000ueh8",
-        "aka2026xrlpou",
-        "aka2026xryohn",
-        "aka2026xsceyh"
+        "aka2026xytmon",
+        "us6000ueyt",
+        "us6000ufij",
+        "aka2026xronyt"
+      ],
+      "retrieved_contexts": [
+        "Earthquake us6000uee5: M 7.4 - 295 km ESE of Attu Station, Alaska\nMagnitude: 7.4\nLocation: 295 km ESE of Attu Station, Alaska (51.769\u00b0N, 177.149\u00b0E)\nRegion: Alaska\nTime: 2026-11-30 03:07:41 UTC\nDepth: 10.0 km\nPAGER alert level: green\nShakeMap max intensity: VIII\nDYFI felt reports: 24 (max intensity IV)\nTsunami flag: yes\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/us6000uee5",
+        "Earthquake aka2026xytmon: M 3.5 - 295 km ESE of Attu Station, Alaska\nMagnitude: 3.5\nLocation: 295 km ESE of Attu Station, Alaska (51.853\u00b0N, 177.209\u00b0E)\nRegion: Alaska\nTime: 2026-12-04 04:03:24 UTC\nDepth: 10.2 km\nPAGER alert level: not issued\nShakeMap max intensity: not issued\nDYFI felt reports: none reported\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xytmon",
+        "Earthquake us6000ueyt: M 4.3 - 266 km ESE of Attu Station, Alaska\nMagnitude: 4.3\nLocation: 266 km ESE of Attu Station, Alaska (51.721\u00b0N, 176.630\u00b0E)\nRegion: Alaska\nTime: 2026-12-02 02:13:25 UTC\nDepth: 7.5 km\nPAGER alert level: not issued\nShakeMap max intensity: III\nDYFI felt reports: none reported\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueyt",
+        "Earthquake us6000ufij: M 3.2 - 278 km ESE of Attu Station, Alaska\nMagnitude: 3.2\nLocation: 278 km ESE of Attu Station, Alaska (52.173\u00b0N, 177.143\u00b0E)\nRegion: Alaska\nTime: 2026-12-03 13:49:09 UTC\nDepth: 10.0 km\nPAGER alert level: not issued\nShakeMap max intensity: not issued\nDYFI felt reports: none reported\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufij",
+        "Earthquake aka2026xronyt: M 4.4 - 280 km ESE of Attu Station, Alaska\nMagnitude: 4.4\nLocation: 280 km ESE of Attu Station, Alaska (51.796\u00b0N, 176.925\u00b0E)\nRegion: Alaska\nTime: 2026-11-30 06:37:29 UTC\nDepth: 8.8 km\nPAGER alert level: not issued\nShakeMap max intensity: not issued\nDYFI felt reports: none reported\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xronyt"
       ],
       "metrics": {
         "context_recall": 1.0,
         "faithfulness": 1.0,
-        "answer_relevance": 0.715
+        "answer_relevance": 0.806
       },
-      "answer_path": "llm",
+      "answer_path": "retrieval_only",
       "blocked": false,
       "error": null,
-      "latency_ms": 2677.8
+      "latency_ms": 555.2
     },
     {
       "id": "qa-008",
       "type": "depth_lookup",
       "question": "How deep was earthquake us6000uee5 near 295 km ESE of Attu Station, Alaska?",
       "ground_truth": "10.0 km",
-      "answer": "The earthquake us6000uee5 had a depth of 10.0\u202fkm (us6000uee5).",
+      "answer": "Earthquake aka2026xytmon: M 3.5 - 295 km ESE of Attu Station, Alaska; Magnitude: 3.5; Location: 295 km ESE of Attu Station, Alaska (51.853\u00b0N, 177.209\u00b0E); Region: Alaska; Time: 2026-12-04 04:03:24 UTC; Depth: 10.2 km.",
       "source_ids": [
-        "us6000uee5",
-        "us6000ueh8",
-        "aka2026xsceyh",
-        "aka2026xryohn",
-        "aka2026xrlpou"
+        "aka2026xytmon",
+        "us6000ufij",
+        "us6000ueyt",
+        "aka2026xsqmjv",
+        "aka2026xxflgg"
+      ],
+      "retrieved_contexts": [
+        "Earthquake aka2026xytmon: M 3.5 - 295 km ESE of Attu Station, Alaska\nMagnitude: 3.5\nLocation: 295 km ESE of Attu Station, Alaska (51.853\u00b0N, 177.209\u00b0E)\nRegion: Alaska\nTime: 2026-12-04 04:03:24 UTC\nDepth: 10.2 km\nPAGER alert level: not issued\nShakeMap max intensity: not issued\nDYFI felt reports: none reported\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xytmon",
+        "Earthquake us6000ufij: M 3.2 - 278 km ESE of Attu Station, Alaska\nMagnitude: 3.2\nLocation: 278 km ESE of Attu Station, Alaska (52.173\u00b0N, 177.143\u00b0E)\nRegion: Alaska\nTime: 2026-12-03 13:49:09 UTC\nDepth: 10.0 km\nPAGER alert level: not issued\nShakeMap max intensity: not issued\nDYFI felt reports: none reported\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufij",
+        "Earthquake us6000ueyt: M 4.3 - 266 km ESE of Attu Station, Alaska\nMagnitude: 4.3\nLocation: 266 km ESE of Attu Station, Alaska (51.721\u00b0N, 176.630\u00b0E)\nRegion: Alaska\nTime: 2026-12-02 02:13:25 UTC\nDepth: 7.5 km\nPAGER alert level: not issued\nShakeMap max intensity: III\nDYFI felt reports: none reported\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueyt",
+        "Earthquake aka2026xsqmjv: M 3.4 - 274 km ESE of Attu Station, Alaska\nMagnitude: 3.4\nLocation: 274 km ESE of Attu Station, Alaska (51.805\u00b0N, 176.834\u00b0E)\nRegion: Alaska\nTime: 2026-11-30 20:35:21 UTC\nDepth: 1.6 km\nPAGER alert level: not issued\nShakeMap max intensity: not issued\nDYFI felt reports: none reported\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsqmjv",
+        "Earthquake aka2026xxflgg: M 3.3 - 280 km ESE of Attu Station, Alaska\nMagnitude: 3.3\nLocation: 280 km ESE of Attu Station, Alaska (51.607\u00b0N, 176.759\u00b0E)\nRegion: Alaska\nTime: 2026-12-03 08:02:25 UTC\nDepth: 2.7 km\nPAGER alert level: not issued\nShakeMap max intensity: not issued\nDYFI felt reports: none reported\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xxflgg"
       ],
       "metrics": {
-        "context_recall": 1.0,
+        "context_recall": 0.25,
         "faithfulness": 1.0,
-        "answer_relevance": 0.756
+        "answer_relevance": 0.746
       },
-      "answer_path": "llm",
+      "answer_path": "retrieval_only",
       "blocked": false,
       "error": null,
-      "latency_ms": 2313.5
+      "latency_ms": 655.7
     },
     {
       "id": "qa-009",
@@ -294,10 +388,17 @@
       "answer": "For the M7.4 earthquake at 295 km ESE of Attu Station, Alaska (us6000uee5, 2026-11-30 03:07:41 UTC, depth 10.0 km) the Tsunami flag is: yes.",
       "source_ids": [
         "us6000uee5",
-        "us6000ueh8",
-        "aka2026xrlpou",
-        "aka2026xsceyh",
-        "aka2026xsrdal"
+        "aka2026xytmon",
+        "us6000ueg6",
+        "us6000ueyt",
+        "us6000ufij"
+      ],
+      "retrieved_contexts": [
+        "Earthquake us6000uee5: M 7.4 - 295 km ESE of Attu Station, Alaska\nMagnitude: 7.4\nLocation: 295 km ESE of Attu Station, Alaska (51.769\u00b0N, 177.149\u00b0E)\nRegion: Alaska\nTime: 2026-11-30 03:07:41 UTC\nDepth: 10.0 km\nPAGER alert level: green\nShakeMap max intensity: VIII\nDYFI felt reports: 24 (max intensity IV)\nTsunami flag: yes\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/us6000uee5",
+        "Earthquake aka2026xytmon: M 3.5 - 295 km ESE of Attu Station, Alaska\nMagnitude: 3.5\nLocation: 295 km ESE of Attu Station, Alaska (51.853\u00b0N, 177.209\u00b0E)\nRegion: Alaska\nTime: 2026-12-04 04:03:24 UTC\nDepth: 10.2 km\nPAGER alert level: not issued\nShakeMap max intensity: not issued\nDYFI felt reports: none reported\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xytmon",
+        "Earthquake us6000ueg6: M 5.4 - 287 km ESE of Attu Station, Alaska\nMagnitude: 5.4\nLocation: 287 km ESE of Attu Station, Alaska (52.178\u00b0N, 177.278\u00b0E)\nRegion: Alaska\nTime: 2026-11-30 06:52:54 UTC\nDepth: 10.0 km\nPAGER alert level: green\nShakeMap max intensity: V\nDYFI felt reports: none reported\nTsunami flag: yes\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueg6",
+        "Earthquake us6000ueyt: M 4.3 - 266 km ESE of Attu Station, Alaska\nMagnitude: 4.3\nLocation: 266 km ESE of Attu Station, Alaska (51.721\u00b0N, 176.630\u00b0E)\nRegion: Alaska\nTime: 2026-12-02 02:13:25 UTC\nDepth: 7.5 km\nPAGER alert level: not issued\nShakeMap max intensity: III\nDYFI felt reports: none reported\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueyt",
+        "Earthquake us6000ufij: M 3.2 - 278 km ESE of Attu Station, Alaska\nMagnitude: 3.2\nLocation: 278 km ESE of Attu Station, Alaska (52.173\u00b0N, 177.143\u00b0E)\nRegion: Alaska\nTime: 2026-12-03 13:49:09 UTC\nDepth: 10.0 km\nPAGER alert level: not issued\nShakeMap max intensity: not issued\nDYFI felt reports: none reported\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufij"
       ],
       "metrics": {
         "context_recall": 1.0,
@@ -307,1181 +408,38 @@
       "answer_path": "analytics:tsunami_check",
       "blocked": false,
       "error": null,
-      "latency_ms": 1626.7
+      "latency_ms": 699.1
     },
     {
       "id": "qa-010",
       "type": "pager_alert",
       "question": "What was the PAGER alert level for earthquake us6000uee5 (M7.4, near 295 km ESE of Attu Station, Alaska)?",
       "ground_truth": "green",
-      "answer": "The PAGER alert level for earthquake us6000uee5 was **green** (us6000uee5).",
+      "answer": "Earthquake us6000uee5: M 7.4 - 295 km ESE of Attu Station, Alaska; Magnitude: 7.4; Location: 295 km ESE of Attu Station, Alaska (51.769\u00b0N, 177.149\u00b0E); Region: Alaska; Time: 2026-11-30 03:07:41 UTC; Depth: 10.0 km.",
       "source_ids": [
         "us6000uee5",
-        "us6000ueh8",
-        "aka2026xrlpou",
-        "aka2026xryohn",
-        "aka2026xsceyh"
+        "aka2026xytmon",
+        "aka2026xsrdal",
+        "us6000uee7",
+        "us6000ueyt"
+      ],
+      "retrieved_contexts": [
+        "Earthquake us6000uee5: M 7.4 - 295 km ESE of Attu Station, Alaska\nMagnitude: 7.4\nLocation: 295 km ESE of Attu Station, Alaska (51.769\u00b0N, 177.149\u00b0E)\nRegion: Alaska\nTime: 2026-11-30 03:07:41 UTC\nDepth: 10.0 km\nPAGER alert level: green\nShakeMap max intensity: VIII\nDYFI felt reports: 24 (max intensity IV)\nTsunami flag: yes\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/us6000uee5",
+        "Earthquake aka2026xytmon: M 3.5 - 295 km ESE of Attu Station, Alaska\nMagnitude: 3.5\nLocation: 295 km ESE of Attu Station, Alaska (51.853\u00b0N, 177.209\u00b0E)\nRegion: Alaska\nTime: 2026-12-04 04:03:24 UTC\nDepth: 10.2 km\nPAGER alert level: not issued\nShakeMap max intensity: not issued\nDYFI felt reports: none reported\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xytmon",
+        "Earthquake aka2026xsrdal: M 3.3 - 295 km ESE of Attu Station, Alaska\nMagnitude: 3.3\nLocation: 295 km ESE of Attu Station, Alaska (51.964\u00b0N, 177.283\u00b0E)\nRegion: Alaska\nTime: 2026-11-30 20:54:33 UTC\nDepth: 7.6 km\nPAGER alert level: not issued\nShakeMap max intensity: not issued\nDYFI felt reports: none reported\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsrdal",
+        "Earthquake us6000uee7: M 6.0 - 287 km ESE of Attu Station, Alaska\nMagnitude: 6.0\nLocation: 287 km ESE of Attu Station, Alaska (51.924\u00b0N, 177.126\u00b0E)\nRegion: Alaska\nTime: 2026-11-30 03:12:50 UTC\nDepth: 10.0 km\nPAGER alert level: green\nShakeMap max intensity: VII\nDYFI felt reports: none reported\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/us6000uee7",
+        "Earthquake us6000ueyt: M 4.3 - 266 km ESE of Attu Station, Alaska\nMagnitude: 4.3\nLocation: 266 km ESE of Attu Station, Alaska (51.721\u00b0N, 176.630\u00b0E)\nRegion: Alaska\nTime: 2026-12-02 02:13:25 UTC\nDepth: 7.5 km\nPAGER alert level: not issued\nShakeMap max intensity: III\nDYFI felt reports: none reported\nTsunami flag: no\nDetails: https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueyt"
       ],
       "metrics": {
         "context_recall": 1.0,
         "faithfulness": 1.0,
-        "answer_relevance": 0.726
+        "answer_relevance": 0.694
       },
-      "answer_path": "llm",
+      "answer_path": "retrieval_only",
       "blocked": false,
       "error": null,
-      "latency_ms": 2992.3
-    },
-    {
-      "id": "qa-011",
-      "type": "magnitude_lookup",
-      "question": "What was the magnitude of earthquake us6000uei4 near 4 km ESE of Nueva Palestina, Mexico?",
-      "ground_truth": "M6.8",
-      "answer": "The earthquake identified as us6000uei4 had a magnitude of **M\u202f6.8** (us6000uei4).",
-      "source_ids": [
-        "us6000uei4",
-        "us6000ufin",
-        "us6000ufa4",
-        "us6000udxe",
-        "us6000ucah"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.718
-      },
-      "answer_path": "llm",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 2478.0
-    },
-    {
-      "id": "qa-012",
-      "type": "time_lookup",
-      "question": "When did earthquake us6000uei4 (M6.8, near 4 km ESE of Nueva Palestina, Mexico) occur?",
-      "ground_truth": "2026-11-30 13:36:01 UTC",
-      "answer": "The earthquake us6000uei4 occurred on 2026\u201111\u201130 at 13:36:01\u202fUTC (M\u202f6.8) (us6000uei4).",
-      "source_ids": [
-        "us6000uei4",
-        "us6000ufa4",
-        "us6000ufin",
-        "us6000ucah",
-        "us6000udxe"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.708
-      },
-      "answer_path": "llm",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 2567.3
-    },
-    {
-      "id": "qa-013",
-      "type": "depth_lookup",
-      "question": "How deep was earthquake us6000uei4 near 4 km ESE of Nueva Palestina, Mexico?",
-      "ground_truth": "138.6 km",
-      "answer": "The earthquake us6000uei4 had a depth of 138.6\u202fkm (us6000uei4).",
-      "source_ids": [
-        "us6000uei4",
-        "us6000ufin",
-        "us6000ufa4",
-        "us6000udxe",
-        "us6000ucah"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.744
-      },
-      "answer_path": "llm",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 2528.4
-    },
-    {
-      "id": "qa-014",
-      "type": "tsunami_check",
-      "question": "Did earthquake us6000uei4 (M6.8, near 4 km ESE of Nueva Palestina, Mexico) trigger a tsunami?",
-      "ground_truth": "Yes",
-      "answer": "For the M6.8 earthquake at 4 km ESE of Nueva Palestina, Mexico (us6000uei4, 2026-11-30 13:36:01 UTC, depth 138.6 km) the Tsunami flag is: yes.",
-      "source_ids": [
-        "us6000uei4",
-        "us6000ufa4",
-        "us6000ufin",
-        "us6000udxe",
-        "us6000udki"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.797
-      },
-      "answer_path": "analytics:tsunami_check",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 1455.5
-    },
-    {
-      "id": "qa-015",
-      "type": "pager_alert",
-      "question": "What was the PAGER alert level for earthquake us6000uei4 (M6.8, near 4 km ESE of Nueva Palestina, Mexico)?",
-      "ground_truth": "green",
-      "answer": "The PAGER alert level for earthquake us6000uei4 was **green** (us6000uei4).",
-      "source_ids": [
-        "us6000uei4",
-        "us6000ufa4",
-        "us6000udxe",
-        "us6000uf8m",
-        "us6000udki"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.72
-      },
-      "answer_path": "llm",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 2951.4
-    },
-    {
-      "id": "qa-016",
-      "type": "magnitude_lookup",
-      "question": "What was the magnitude of earthquake us6000ucij near 105 km NE of Lospalos, Timor Leste?",
-      "ground_truth": "M6.8",
-      "answer": "The earthquake us6000ucij had a magnitude of **M\u202f6.8** (us6000ucij).",
-      "source_ids": [
-        "us6000ucij",
-        "us6000ucx6",
-        "us6000uexn",
-        "us7000tys6",
-        "us7000txj0"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.702
-      },
-      "answer_path": "llm",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 3419.9
-    },
-    {
-      "id": "qa-017",
-      "type": "time_lookup",
-      "question": "When did earthquake us6000ucij (M6.8, near 105 km NE of Lospalos, Timor Leste) occur?",
-      "ground_truth": "2026-11-21 09:42:09 UTC",
-      "answer": "The earthquake us6000ucij occurred on 2026\u201111\u201121 at\u202f09:42:09\u202fUTC (us6000ucij).",
-      "source_ids": [
-        "us6000ucij",
-        "us6000ucx6",
-        "us6000uexn",
-        "us7000tys6",
-        "us7000txj0"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.704
-      },
-      "answer_path": "llm",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 2664.8
-    },
-    {
-      "id": "qa-018",
-      "type": "depth_lookup",
-      "question": "How deep was earthquake us6000ucij near 105 km NE of Lospalos, Timor Leste?",
-      "ground_truth": "132.1 km",
-      "answer": "The earthquake us6000ucij had a depth of 132.1\u202fkm (us6000ucij).",
-      "source_ids": [
-        "us6000ucij",
-        "us6000ucx6",
-        "us6000uexn",
-        "us7000tys6",
-        "us7000txj0"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.748
-      },
-      "answer_path": "llm",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 2600.2
-    },
-    {
-      "id": "qa-019",
-      "type": "tsunami_check",
-      "question": "Did earthquake us6000ucij (M6.8, near 105 km NE of Lospalos, Timor Leste) trigger a tsunami?",
-      "ground_truth": "No, the tsunami flag was not set",
-      "answer": "For the M6.8 earthquake at 105 km NE of Lospalos, Timor Leste (us6000ucij, 2026-11-21 09:42:09 UTC, depth 132.1 km) the Tsunami flag is: no.",
-      "source_ids": [
-        "us6000ucij",
-        "us6000ucx6",
-        "us6000uexn",
-        "us7000tys6",
-        "us7000txj0"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.804
-      },
-      "answer_path": "analytics:tsunami_check",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 2707.5
-    },
-    {
-      "id": "qa-020",
-      "type": "pager_alert",
-      "question": "What was the PAGER alert level for earthquake us6000ucij (M6.8, near 105 km NE of Lospalos, Timor Leste)?",
-      "ground_truth": "green",
-      "answer": "The PAGER alert level for earthquake us6000ucij was green (us6000ucij).",
-      "source_ids": [
-        "us6000ucij",
-        "us6000ucx6",
-        "us6000uexn",
-        "us7000tys6",
-        "us7000txj0"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.726
-      },
-      "answer_path": "llm",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 2787.1
-    },
-    {
-      "id": "qa-021",
-      "type": "magnitude_lookup",
-      "question": "What was the magnitude of earthquake us6000ucfm near 7 km ENE of Carhuamayo, Peru?",
-      "ground_truth": "M6.7",
-      "answer": "The earthquake us6000ucfm near 7\u202fkm ENE of Carhuamayo, Peru had a magnitude of M\u202f6.7 (us6000ucfm).",
-      "source_ids": [
-        "us6000ucfm",
-        "us6000ucuf",
-        "us6000uchd",
-        "us6000ucqu",
-        "us7000tx38"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.879
-      },
-      "answer_path": "llm",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 2508.3
-    },
-    {
-      "id": "qa-022",
-      "type": "time_lookup",
-      "question": "When did earthquake us6000ucfm (M6.7, near 7 km ENE of Carhuamayo, Peru) occur?",
-      "ground_truth": "2026-11-21 00:09:21 UTC",
-      "answer": "Earthquake us6000ucfm occurred on 2026\u201111\u201121 at 00:09:21\u202fUTC (us6000ucfm).",
-      "source_ids": [
-        "us6000ucfm",
-        "us6000ucuf",
-        "us6000uchd",
-        "us6000ucqu",
-        "us6000ufka"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.728
-      },
-      "answer_path": "llm",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 2958.6
-    },
-    {
-      "id": "qa-023",
-      "type": "depth_lookup",
-      "question": "How deep was earthquake us6000ucfm near 7 km ENE of Carhuamayo, Peru?",
-      "ground_truth": "125.0 km",
-      "answer": "The earthquake us6000ucfm occurred at a depth of 125.0\u202fkm (us6000ucfm).",
-      "source_ids": [
-        "us6000ucfm",
-        "us6000ucuf",
-        "us6000uchd",
-        "us6000ucqu",
-        "us7000tx38"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.702
-      },
-      "answer_path": "llm",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 2741.6
-    },
-    {
-      "id": "qa-024",
-      "type": "tsunami_check",
-      "question": "Did earthquake us6000ucfm (M6.7, near 7 km ENE of Carhuamayo, Peru) trigger a tsunami?",
-      "ground_truth": "Yes",
-      "answer": "For the M6.7 earthquake at 7 km ENE of Carhuamayo, Peru (us6000ucfm, 2026-11-21 00:09:21 UTC, depth 125.0 km) the Tsunami flag is: yes.",
-      "source_ids": [
-        "us6000ucfm",
-        "us6000ucuf",
-        "us6000uchd",
-        "us6000ucqu",
-        "us6000ufka"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.797
-      },
-      "answer_path": "analytics:tsunami_check",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 1482.9
-    },
-    {
-      "id": "qa-025",
-      "type": "pager_alert",
-      "question": "What was the PAGER alert level for earthquake us6000ucfm (M6.7, near 7 km ENE of Carhuamayo, Peru)?",
-      "ground_truth": "green",
-      "answer": "The PAGER alert level for earthquake us6000ucfm was green (us6000ucfm).",
-      "source_ids": [
-        "us6000ucfm",
-        "us6000ucuf",
-        "us6000uchd",
-        "us6000ucqu",
-        "us7000tx38"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.722
-      },
-      "answer_path": "llm",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 2644.0
-    },
-    {
-      "id": "qa-026",
-      "type": "magnitude_lookup",
-      "question": "What was the magnitude of earthquake us6000ue3p near 62 km NNW of Yelizovo, Russia?",
-      "ground_truth": "M6.7",
-      "answer": "The earthquake with id\u202fus6000ue3p near 62\u202fkm NNW of Yelizovo, Russia had a magnitude of **M\u202f6.7** (us6000ue3p).",
-      "source_ids": [
-        "us6000ue3p",
-        "us6000uec7",
-        "us6000ue1p",
-        "us6000ueys",
-        "us6000uey4"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.888
-      },
-      "answer_path": "llm",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 2542.4
-    },
-    {
-      "id": "qa-027",
-      "type": "time_lookup",
-      "question": "When did earthquake us6000ue3p (M6.7, near 62 km NNW of Yelizovo, Russia) occur?",
-      "ground_truth": "2026-11-28 13:15:07 UTC",
-      "answer": "Earthquake us6000ue3p occurred on 2026\u201111\u201128 at 13:15:07\u202fUTC (us6000ue3p).",
-      "source_ids": [
-        "us6000ue3p",
-        "us6000uec7",
-        "us6000ue1p",
-        "us6000uey4",
-        "us6000ueys"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.716
-      },
-      "answer_path": "llm",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 2452.6
-    },
-    {
-      "id": "qa-028",
-      "type": "depth_lookup",
-      "question": "How deep was earthquake us6000ue3p near 62 km NNW of Yelizovo, Russia?",
-      "ground_truth": "191.0 km",
-      "answer": "The earthquake us6000ue3p had a depth of 191.0\u202fkm (us6000ue3p).",
-      "source_ids": [
-        "us6000ue3p",
-        "us6000uec7",
-        "us6000ue1p",
-        "us6000uey4",
-        "us6000ucg3"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.785
-      },
-      "answer_path": "llm",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 13556.3
-    },
-    {
-      "id": "qa-029",
-      "type": "tsunami_check",
-      "question": "Did earthquake us6000ue3p (M6.7, near 62 km NNW of Yelizovo, Russia) trigger a tsunami?",
-      "ground_truth": "Yes",
-      "answer": "For the M6.7 earthquake at 62 km NNW of Yelizovo, Russia (us6000ue3p, 2026-11-28 13:15:07 UTC, depth 191.0 km) the Tsunami flag is: yes.",
-      "source_ids": [
-        "us6000ue3p",
-        "us6000uec7",
-        "us6000ue1p",
-        "us6000uey4",
-        "us6000ueys"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.789
-      },
-      "answer_path": "analytics:tsunami_check",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 1603.8
-    },
-    {
-      "id": "qa-030",
-      "type": "pager_alert",
-      "question": "What was the PAGER alert level for earthquake us6000ue3p (M6.7, near 62 km NNW of Yelizovo, Russia)?",
-      "ground_truth": "green",
-      "answer": "The PAGER alert level for earthquake us6000ue3p was **green** (us6000ue3p).",
-      "source_ids": [
-        "us6000ue3p",
-        "us6000uec7",
-        "us6000ue1p",
-        "us6000uey4",
-        "us6000ucy6"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.722
-      },
-      "answer_path": "llm",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 2716.6
-    },
-    {
-      "id": "qa-031",
-      "type": "magnitude_lookup",
-      "question": "What was the magnitude of earthquake us7000tymu near 147 km WSW of Tual, Indonesia?",
-      "ground_truth": "M6.6",
-      "answer": "The earthquake us7000tymu had a magnitude of **M\u202f6.6** (us7000tymu).",
-      "source_ids": [
-        "us7000tymu",
-        "us7000tynx",
-        "us6000udwp",
-        "us7000tyfb",
-        "us6000uc3v"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.72
-      },
-      "answer_path": "llm",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 4857.4
-    },
-    {
-      "id": "qa-032",
-      "type": "time_lookup",
-      "question": "When did earthquake us7000tymu (M6.6, near 147 km WSW of Tual, Indonesia) occur?",
-      "ground_truth": "2026-11-16 21:11:20 UTC",
-      "answer": "The earthquake us7000tymu occurred on 2026\u201111\u201116 at 21:11:20\u202fUTC (M\u202f6.6) (us7000tymu).",
-      "source_ids": [
-        "us7000tymu",
-        "us7000tynx",
-        "us6000udwp",
-        "us7000tyfb",
-        "us6000uc3v"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.729
-      },
-      "answer_path": "llm",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 10217.4
-    },
-    {
-      "id": "qa-033",
-      "type": "depth_lookup",
-      "question": "How deep was earthquake us7000tymu near 147 km WSW of Tual, Indonesia?",
-      "ground_truth": "68.0 km",
-      "answer": "The earthquake us7000tymu had a depth of 68.0\u202fkm (us7000tymu).",
-      "source_ids": [
-        "us7000tymu",
-        "us7000tynx",
-        "us6000udwp",
-        "us7000tyfb",
-        "us6000uc3v"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.767
-      },
-      "answer_path": "llm",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 5549.1
-    },
-    {
-      "id": "qa-034",
-      "type": "tsunami_check",
-      "question": "Did earthquake us7000tymu (M6.6, near 147 km WSW of Tual, Indonesia) trigger a tsunami?",
-      "ground_truth": "No, the tsunami flag was not set",
-      "answer": "For the M6.6 earthquake at 147 km WSW of Tual, Indonesia (us7000tymu, 2026-11-16 21:11:20 UTC, depth 68.0 km) the Tsunami flag is: no.",
-      "source_ids": [
-        "us7000tymu",
-        "us7000tynx",
-        "us6000udwp",
-        "us7000tyfb",
-        "us6000uc3v"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.77
-      },
-      "answer_path": "analytics:tsunami_check",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 1608.9
-    },
-    {
-      "id": "qa-035",
-      "type": "pager_alert",
-      "question": "What was the PAGER alert level for earthquake us7000tymu (M6.6, near 147 km WSW of Tual, Indonesia)?",
-      "ground_truth": "green",
-      "answer": "The PAGER alert level for earthquake us7000tymu was **green** (us7000tymu).",
-      "source_ids": [
-        "us7000tymu",
-        "us7000tynx",
-        "us6000udwp",
-        "us7000tyfb",
-        "us6000uc3v"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.744
-      },
-      "answer_path": "llm",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 5442.3
-    },
-    {
-      "id": "qa-036",
-      "type": "magnitude_lookup",
-      "question": "What was the magnitude of earthquake us6000ucvm near Vanuatu region?",
-      "ground_truth": "M6.5",
-      "answer": "The magnitude of earthquake us6000ucvm was M6.5 (us6000ucvm).",
-      "source_ids": [
-        "us6000ucvm",
-        "us6000ucw1",
-        "us6000ud8v",
-        "us6000udaa",
-        "us6000uci2"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.701
-      },
-      "answer_path": "llm",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 12717.4
-    },
-    {
-      "id": "qa-037",
-      "type": "time_lookup",
-      "question": "When did earthquake us6000ucvm (M6.5, near Vanuatu region) occur?",
-      "ground_truth": "2026-11-23 02:40:58 UTC",
-      "answer": "Earthquake us6000ucvm occurred on 2026\u201111\u201123 at 02:40:58\u202fUTC (us6000ucvm).",
-      "source_ids": [
-        "us6000ucvm",
-        "us6000ucd6",
-        "us6000ucxy",
-        "us6000ucw1",
-        "us6000uezw"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.704
-      },
-      "answer_path": "llm",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 2539.1
-    },
-    {
-      "id": "qa-038",
-      "type": "depth_lookup",
-      "question": "How deep was earthquake us6000ucvm near Vanuatu region?",
-      "ground_truth": "598.0 km",
-      "answer": "The earthquake us6000ucvm had a depth of 598.0\u202fkm (us6000ucvm).",
-      "source_ids": [
-        "us6000ucvm",
-        "us6000ucd6",
-        "us6000ud8v",
-        "us6000uci2",
-        "us6000ucu7"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.696
-      },
-      "answer_path": "llm",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 9778.3
-    },
-    {
-      "id": "qa-039",
-      "type": "tsunami_check",
-      "question": "Did earthquake us6000ucvm (M6.5, near Vanuatu region) trigger a tsunami?",
-      "ground_truth": "Yes",
-      "answer": "For the M6.5 earthquake at Vanuatu region (us6000ucvm, 2026-11-23 02:40:58 UTC, depth 598.0 km) the Tsunami flag is: yes.",
-      "source_ids": [
-        "us6000ucvm",
-        "us6000ucd6",
-        "us6000uezw",
-        "us6000uecw",
-        "us6000ud8v"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.795
-      },
-      "answer_path": "analytics:tsunami_check",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 1411.6
-    },
-    {
-      "id": "qa-040",
-      "type": "pager_alert",
-      "question": "What was the PAGER alert level for earthquake us6000ucvm (M6.5, near Vanuatu region)?",
-      "ground_truth": "green",
-      "answer": "The PAGER alert level for earthquake us6000ucvm (M\u202f6.5, Vanuatu region) was **green** (us6000ucvm).",
-      "source_ids": [
-        "us6000ucvm",
-        "us6000ucd6",
-        "us6000uezw",
-        "us6000ue96",
-        "us6000ucxy"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.845
-      },
-      "answer_path": "llm",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 2833.4
-    },
-    {
-      "id": "qa-041",
-      "type": "magnitude_lookup",
-      "question": "What was the magnitude of earthquake us6000ud6h near Mauritius - Reunion region?",
-      "ground_truth": "M6.4",
-      "answer": "The earthquake us6000ud6h near Mauritius \u2013 Reunion region had a magnitude of **M\u202f6.4** (us6000ud6h).",
-      "source_ids": [
-        "us6000ud6h",
-        "us6000ud0n",
-        "us6000ueb2",
-        "us6000ufh6",
-        "us6000uexn"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.913
-      },
-      "answer_path": "llm",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 10184.0
-    },
-    {
-      "id": "qa-042",
-      "type": "time_lookup",
-      "question": "When did earthquake us6000ud6h (M6.4, near Mauritius - Reunion region) occur?",
-      "ground_truth": "2026-11-24 11:06:14 UTC",
-      "answer": "Earthquake us6000ud6h occurred on 2026\u201111\u201124 at 11:06:14\u202fUTC (us6000ud6h).",
-      "source_ids": [
-        "us6000ud6h",
-        "us6000ud0n",
-        "us6000udxa",
-        "us6000udqu",
-        "us6000ufh6"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.672
-      },
-      "answer_path": "llm",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 5038.8
-    },
-    {
-      "id": "qa-043",
-      "type": "depth_lookup",
-      "question": "How deep was earthquake us6000ud6h near Mauritius - Reunion region?",
-      "ground_truth": "10.0 km",
-      "answer": "The earthquake us6000ud6h near Mauritius \u2013 Reunion region occurred at a depth of 10.0\u202fkm (us6000ud6h).",
-      "source_ids": [
-        "us6000ud6h",
-        "us6000ud0n",
-        "us6000ueb2",
-        "us6000ucax",
-        "us6000uexn"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.91
-      },
-      "answer_path": "llm",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 9811.1
-    },
-    {
-      "id": "qa-044",
-      "type": "tsunami_check",
-      "question": "Did earthquake us6000ud6h (M6.4, near Mauritius - Reunion region) trigger a tsunami?",
-      "ground_truth": "No, the tsunami flag was not set",
-      "answer": "For the M6.4 earthquake at Mauritius - Reunion region (us6000ud6h, 2026-11-24 11:06:14 UTC, depth 10.0 km) the Tsunami flag is: no.",
-      "source_ids": [
-        "us6000ud6h",
-        "us6000ud0n",
-        "us6000udqu",
-        "us6000udxb",
-        "us6000ufl5"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.809
-      },
-      "answer_path": "analytics:tsunami_check",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 1484.7
-    },
-    {
-      "id": "qa-045",
-      "type": "pager_alert",
-      "question": "What was the PAGER alert level for earthquake us6000ud6h (M6.4, near Mauritius - Reunion region)?",
-      "ground_truth": "green",
-      "answer": "The PAGER alert level for earthquake us6000ud6h was **green** (us6000ud6h).",
-      "source_ids": [
-        "us6000ud6h",
-        "us6000udd1",
-        "us6000ufsm",
-        "us6000ufh6",
-        "us6000udqu"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.701
-      },
-      "answer_path": "llm",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 3398.8
-    },
-    {
-      "id": "qa-046",
-      "type": "magnitude_lookup",
-      "question": "What was the magnitude of earthquake us7000tx16 near 18 km SW of Lata, Solomon Islands?",
-      "ground_truth": "M6.4",
-      "answer": "The earthquake with id\u202fus7000tx16 had a magnitude of **M\u202f6.4** (us7000tx16).",
-      "source_ids": [
-        "us7000tx16",
-        "us7000tz03",
-        "us7000tx8s",
-        "us7000tz0n",
-        "us7000tx8z"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.7
-      },
-      "answer_path": "llm",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 5228.4
-    },
-    {
-      "id": "qa-047",
-      "type": "time_lookup",
-      "question": "When did earthquake us7000tx16 (M6.4, near 18 km SW of Lata, Solomon Islands) occur?",
-      "ground_truth": "2026-11-09 03:34:58 UTC",
-      "answer": "Earthquake us7000tx16 occurred on 2026\u201111\u201109 at 03:34:58\u202fUTC (us7000tx16).",
-      "source_ids": [
-        "us7000tx16",
-        "us7000tz03",
-        "us7000tx8s",
-        "us7000tz0n",
-        "us7000tx1p"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.714
-      },
-      "answer_path": "llm",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 9704.6
-    },
-    {
-      "id": "qa-048",
-      "type": "depth_lookup",
-      "question": "How deep was earthquake us7000tx16 near 18 km SW of Lata, Solomon Islands?",
-      "ground_truth": "17.0 km",
-      "answer": "The earthquake us7000tx16 had a depth of 17.0\u202fkm (us7000tx16).",
-      "source_ids": [
-        "us7000tx16",
-        "us7000tz03",
-        "us7000tx8s",
-        "us7000tz0n",
-        "us7000tx8z"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.74
-      },
-      "answer_path": "llm",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 4728.0
-    },
-    {
-      "id": "qa-049",
-      "type": "tsunami_check",
-      "question": "Did earthquake us7000tx16 (M6.4, near 18 km SW of Lata, Solomon Islands) trigger a tsunami?",
-      "ground_truth": "No, the tsunami flag was not set",
-      "answer": "For the M6.4 earthquake at 18 km SW of Lata, Solomon Islands (us7000tx16, 2026-11-09 03:34:58 UTC, depth 17.0 km) the Tsunami flag is: no.",
-      "source_ids": [
-        "us7000tx16",
-        "us7000tz03",
-        "us7000tx8s",
-        "us7000tz0n",
-        "us7000tx1p"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.8
-      },
-      "answer_path": "analytics:tsunami_check",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 1618.6
-    },
-    {
-      "id": "qa-050",
-      "type": "pager_alert",
-      "question": "What was the PAGER alert level for earthquake us7000tx16 (M6.4, near 18 km SW of Lata, Solomon Islands)?",
-      "ground_truth": "green",
-      "answer": "The PAGER alert level for earthquake us7000tx16 was **green** (us7000tx16).",
-      "source_ids": [
-        "us7000tx16",
-        "us7000tz03",
-        "us7000tx8s",
-        "us7000tz0n",
-        "us7000txbj"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.731
-      },
-      "answer_path": "llm",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 5249.8
-    },
-    {
-      "id": "qa-051",
-      "type": "magnitude_lookup",
-      "question": "What was the magnitude of earthquake us6000ufsm near Fiji region?",
-      "ground_truth": "M6.4",
-      "answer": "The earthquake us6000ufsm had a magnitude of **M6.4** (us6000ufsm).",
-      "source_ids": [
-        "us6000ufsm",
-        "us6000uf1y",
-        "us6000ufh6",
-        "us6000uc8p",
-        "us6000udvv"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.696
-      },
-      "answer_path": "llm",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 9476.3
-    },
-    {
-      "id": "qa-052",
-      "type": "time_lookup",
-      "question": "When did earthquake us6000ufsm (M6.4, near Fiji region) occur?",
-      "ground_truth": "2026-12-04 22:15:57 UTC",
-      "answer": "Earthquake us6000ufsm (M\u202f6.4) occurred on 2026\u201112\u201104 at\u202f22:15:57\u202fUTC (us6000ufsm).",
-      "source_ids": [
-        "us6000ufsm",
-        "us6000ufh6",
-        "us6000uf1y",
-        "us6000ucxv",
-        "us6000uek5"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.714
-      },
-      "answer_path": "llm",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 4932.4
-    },
-    {
-      "id": "qa-053",
-      "type": "depth_lookup",
-      "question": "How deep was earthquake us6000ufsm near Fiji region?",
-      "ground_truth": "575.3 km",
-      "answer": "The earthquake us6000ufsm had a depth of 575.3\u202fkm (us6000ufsm).",
-      "source_ids": [
-        "us6000ufsm",
-        "us6000uf1y",
-        "us6000ufh6",
-        "us6000udjw",
-        "us6000uc8p"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.695
-      },
-      "answer_path": "llm",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 9074.6
-    },
-    {
-      "id": "qa-054",
-      "type": "tsunami_check",
-      "question": "Did earthquake us6000ufsm (M6.4, near Fiji region) trigger a tsunami?",
-      "ground_truth": "No, the tsunami flag was not set",
-      "answer": "For the M6.4 earthquake at Fiji region (us6000ufsm, 2026-12-04 22:15:57 UTC, depth 575.3 km) the Tsunami flag is: no.",
-      "source_ids": [
-        "us6000ufsm",
-        "us6000ufh6",
-        "us6000uctj",
-        "us6000ucpi",
-        "us6000uf1y"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.787
-      },
-      "answer_path": "analytics:tsunami_check",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 1585.9
-    },
-    {
-      "id": "qa-055",
-      "type": "pager_alert",
-      "question": "What was the PAGER alert level for earthquake us6000ufsm (M6.4, near Fiji region)?",
-      "ground_truth": "green",
-      "answer": "The PAGER alert level for earthquake us6000ufsm was **green** (us6000ufsm).",
-      "source_ids": [
-        "us6000ufsm",
-        "us6000ufh6",
-        "us6000uf1y",
-        "us6000ufbf",
-        "us6000uc8p"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.732
-      },
-      "answer_path": "llm",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 2370.1
-    },
-    {
-      "id": "qa-056",
-      "type": "magnitude_lookup",
-      "question": "What was the magnitude of earthquake us7000twg9 near 150 km SE of Hasaki, Japan?",
-      "ground_truth": "M6.1",
-      "answer": "The earthquake with id\u202fus7000twg9 had a magnitude of\u202fM\u202f6.1 (us7000twg9).",
-      "source_ids": [
-        "us7000twg9",
-        "us7000twzl",
-        "us7000twrq",
-        "us7000txgg",
-        "us7000tx1i"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.712
-      },
-      "answer_path": "llm",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 4873.1
-    },
-    {
-      "id": "qa-057",
-      "type": "time_lookup",
-      "question": "When did earthquake us7000twg9 (M6.1, near 150 km SE of Hasaki, Japan) occur?",
-      "ground_truth": "2026-11-06 10:39:28 UTC",
-      "answer": "Earthquake us7000twg9 occurred on 2026\u201111\u201106 at 10:39:28\u202fUTC (us7000twg9).",
-      "source_ids": [
-        "us7000twg9",
-        "us7000twzl",
-        "us7000txgg",
-        "us7000tx1i",
-        "us7000twrq"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.707
-      },
-      "answer_path": "llm",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 9593.2
-    },
-    {
-      "id": "qa-058",
-      "type": "depth_lookup",
-      "question": "How deep was earthquake us7000twg9 near 150 km SE of Hasaki, Japan?",
-      "ground_truth": "29.0 km",
-      "answer": "The earthquake us7000twg9 had a depth of 29.0\u202fkm (us7000twg9).",
-      "source_ids": [
-        "us7000twg9",
-        "us7000twzl",
-        "us7000txsr",
-        "us7000twrq",
-        "us7000txgg"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.799
-      },
-      "answer_path": "llm",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 9580.4
-    },
-    {
-      "id": "qa-059",
-      "type": "tsunami_check",
-      "question": "Did earthquake us7000twg9 (M6.1, near 150 km SE of Hasaki, Japan) trigger a tsunami?",
-      "ground_truth": "No, the tsunami flag was not set",
-      "answer": "For the M6.1 earthquake at 150 km SE of Hasaki, Japan (us7000twg9, 2026-11-06 10:39:28 UTC, depth 29.0 km) the Tsunami flag is: no.",
-      "source_ids": [
-        "us7000twg9",
-        "us7000twzl",
-        "us7000txgg",
-        "us7000tz27",
-        "us7000txv3"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.77
-      },
-      "answer_path": "analytics:tsunami_check",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 1694.6
-    },
-    {
-      "id": "qa-060",
-      "type": "pager_alert",
-      "question": "What was the PAGER alert level for earthquake us7000twg9 (M6.1, near 150 km SE of Hasaki, Japan)?",
-      "ground_truth": "green",
-      "answer": "The PAGER alert level for earthquake us7000twg9 was **green** (us7000twg9).",
-      "source_ids": [
-        "us7000twg9",
-        "us7000twrq",
-        "us7000txgg",
-        "us7000txv3",
-        "us7000tx1i"
-      ],
-      "metrics": {
-        "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevance": 0.729
-      },
-      "answer_path": "llm",
-      "blocked": false,
-      "error": null,
-      "latency_ms": 2576.5
+      "latency_ms": 929.6
     }
   ],
-  "duration_seconds": 374.8
+  "duration_seconds": 206.1
 }
