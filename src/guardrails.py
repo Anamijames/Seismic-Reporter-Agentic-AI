@@ -19,6 +19,7 @@ such as Llama Guard.
 from __future__ import annotations
 
 import re
+import threading
 from typing import Any
 
 import numpy as np
@@ -56,8 +57,8 @@ _SEISMIC_TERMS = {
     "event", "events", "report", "reports", "occurred", "struck", "hit", "region", "regions",
 }
 
-_corpus_centroid: np.ndarray | None = None
-_centroid_lock = False
+_centroid_cache: np.ndarray | None = None
+_centroid_lock = threading.Lock()
 
 
 def _matches(patterns: list[str], text: str) -> str | None:
@@ -70,26 +71,26 @@ def _matches(patterns: list[str], text: str) -> str | None:
 
 def _corpus_centroid() -> np.ndarray | None:
     """Centroid of a sample of corpus documents, used as a scope signal."""
-    global _corpus_centroid, _centroid_lock
-    if _corpus_centroid is not None or _centroid_lock:
-        return _corpus_centroid
-    _centroid_lock = True
-    try:
-        from .retrieval import embed_texts, load_index
+    global _centroid_cache
+    if _centroid_cache is not None:
+        return _centroid_cache
+    with _centroid_lock:
+        if _centroid_cache is not None:
+            return _centroid_cache
+        try:
+            from .retrieval import embed_texts, load_index
 
-        bundle = load_index()
-        sample = [d.get("text", "") for d in bundle.docs[: min(200, bundle.doc_count)]]
-        if not sample:
-            return None
-        vectors = embed_texts(sample)
-        centroid = vectors.mean(axis=0)
-        norm = np.linalg.norm(centroid)
-        _corpus_centroid = centroid / norm if norm else centroid
-    except Exception:
-        _corpus_centroid = None
-    finally:
-        _centroid_lock = False
-    return _corpus_centroid
+            bundle = load_index()
+            sample = [d.get("text", "") for d in bundle.docs[: min(200, bundle.doc_count)]]
+            if not sample:
+                return None
+            vectors = embed_texts(sample)
+            centroid = vectors.mean(axis=0)
+            norm = np.linalg.norm(centroid)
+            _centroid_cache = centroid / norm if norm else centroid
+        except Exception:
+            _centroid_cache = None
+        return _centroid_cache
 
 
 def _semantic_scope(query: str) -> float | None:

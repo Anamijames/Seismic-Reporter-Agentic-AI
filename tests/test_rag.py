@@ -1,4 +1,6 @@
 """Guardrail + RAG orchestration tests (no network, no model downloads)."""
+import numpy as np
+
 from src import guardrails, rag
 
 
@@ -30,6 +32,23 @@ def test_input_guard_rejects_out_of_scope(monkeypatch):
     verdict = guardrails.check_input("write me a marketing plan for a coffee shop")
     assert verdict["allowed"] is False
     assert verdict["category"] == "out_of_scope"
+
+
+def test_semantic_scope_uses_a_cached_centroid(monkeypatch):
+    from types import SimpleNamespace
+    from src import retrieval
+
+    monkeypatch.setattr(guardrails, "_centroid_cache", None)
+    monkeypatch.setattr(
+        retrieval,
+        "load_index",
+        lambda: SimpleNamespace(docs=[{"text": "earthquake"}], doc_count=1),
+    )
+    monkeypatch.setattr(retrieval, "embed_texts", lambda texts: np.tile([1.0, 0.0], (len(texts), 1)))
+
+    assert guardrails._semantic_scope("a quake nearby") == 1.0
+    cached = guardrails._centroid_cache
+    assert guardrails._corpus_centroid() is cached
 
 
 def test_output_guard_flags_invented_numbers():
@@ -93,4 +112,16 @@ def test_query_rag_short_circuits_blocked_input(monkeypatch):
 
     assert result["blocked"] is True
     assert result["sources"] == []
+    assert called["generated"] is False
+
+
+def test_query_rag_can_skip_llm_generation(monkeypatch):
+    _patch_pipeline(monkeypatch, "unused")
+    called = {"generated": False}
+    monkeypatch.setattr(rag, "generate_with_groq", lambda *a, **kw: called.__setitem__("generated", True))
+
+    result = rag.query_rag("What happened near Alaska?", use_llm=False)
+
+    assert result["diagnostics"]["answer_path"] == "retrieval_only"
+    assert result["answer"] == ""
     assert called["generated"] is False

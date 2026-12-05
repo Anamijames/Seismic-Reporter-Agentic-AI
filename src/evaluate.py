@@ -312,6 +312,7 @@ def run_eval(
     use_guardrails: bool | None = None,
     report_path: str | None = None,
     pause_seconds: float = 0.0,
+    use_ragas: bool = False,
 ) -> dict[str, Any]:
     from .rag import query_rag
 
@@ -329,6 +330,7 @@ def run_eval(
             k=k,
             use_rerank=use_rerank,
             use_guardrails=use_guardrails,
+            use_llm=generator != "extractive",
         )
         hits = response.get("sources") or []
         context = "\n---\n".join(hit["text"] for hit in hits)
@@ -344,7 +346,7 @@ def run_eval(
             context += "\n" + stats_block
 
         if generator == "extractive":
-            answer = _extractive_answer(pair["question"], hits, stats_block)
+            answer = response.get("answer") or _extractive_answer(pair["question"], hits, stats_block)
         else:
             answer = response.get("answer", "")
             if response.get("error"):
@@ -365,6 +367,7 @@ def run_eval(
                 "ground_truth": pair.get("ground_truth"),
                 "answer": answer,
                 "source_ids": [h["id"] for h in hits],
+                "retrieved_contexts": [h["text"] for h in hits],
                 "metrics": metrics,
                 "answer_path": (response.get("diagnostics") or {}).get("answer_path"),
                 "blocked": bool(response.get("blocked")),
@@ -440,6 +443,8 @@ def run_eval(
         "results": results,
         "duration_seconds": round(time.time() - started, 1),
     }
+    if use_ragas:
+        report["ragas"] = _ragas_scores(results)
 
     report_path = report_path or config.EVAL_REPORT_PATH
     os.makedirs(os.path.dirname(report_path), exist_ok=True)
@@ -448,6 +453,68 @@ def run_eval(
     with open(os.path.join(os.path.dirname(report_path), "report.md"), "w", encoding="utf-8") as handle:
         handle.write(_markdown(report))
     return report
+
+
+def _ragas_scores(results: list[dict[str, Any]]) -> dict[str, Any]:
+    try:
+        from langchain_openai import ChatOpenAI
+        from ragas import EvaluationDataset, evaluate as ragas_evaluate
+        from ragas.embeddings import HuggingFaceEmbeddings
+        from ragas.llms import LangchainLLMWrapper
+        from ragas.metrics import Faithfulness, LLMContextRecall, ResponseRelevancy
+    except ImportError as exc:
+        raise RuntimeError("Install the optional evaluation dependencies with `pip install -r requirements-eval.txt`.") from exc
+
+    api_key = (os.getenv("GROQ_API_KEY") or "").strip().strip('"').strip("'")
+    if not api_key:
+        raise RuntimeError("GROQ_API_KEY is required for the opt-in Ragas judge.")
+
+    rows = [
+        {
+            "user_input": row["question"],
+            "retrieved_contexts": row["retrieved_contexts"],
+            "response": row["answer"],
+            "reference": row["ground_truth"],
+        }
+        for row in results
+        if row["answer"] and not row["blocked"] and not row["error"]
+    ]
+    if not rows:
+        raise RuntimeError("Ragas cannot score this run because it contains no answered questions.")
+
+    evaluation_dataset = EvaluationDataset.from_list(rows)
+    evaluator_llm = LangchainLLMWrapper(
+        ChatOpenAI(
+            model=config.GROQ_MODEL,
+            api_key=api_key,
+            base_url=config.GROQ_API_BASE,
+            temperature=0,
+            timeout=config.GROQ_TIMEOUT,
+        )
+    )
+    evaluator_embeddings = HuggingFaceEmbeddings(model=config.EMBED_MODEL_NAME)
+    scores = ragas_evaluate(
+        dataset=evaluation_dataset,
+        metrics=[
+            Faithfulness(llm=evaluator_llm),
+            LLMContextRecall(llm=evaluator_llm),
+            ResponseRelevancy(llm=evaluator_llm, embeddings=evaluator_embeddings),
+        ],
+    ).to_pandas()
+    metric_columns = {
+        "faithfulness": "faithfulness",
+        "answer_relevance": "answer_relevancy",
+        "context_recall": "context_recall",
+    }
+    metrics: dict[str, float] = {}
+    for metric, column in metric_columns.items():
+        if column not in scores:
+            raise RuntimeError(f"Ragas result omitted the expected {column!r} score")
+        values = scores[column].dropna()
+        if values.empty:
+            raise RuntimeError(f"Ragas returned no valid scores for {column!r}")
+        metrics[metric] = round(float(values.mean()), 3)
+    return {"scored": len(scores), "metrics": metrics}
 
 
 def _markdown(report: dict[str, Any]) -> str:
@@ -477,6 +544,20 @@ def _markdown(report: dict[str, Any]) -> str:
         lines.append(
             f"| {kind} | {row['n']} | {row['faithfulness']:.3f} | {row['answer_relevance']:.3f} | {row['context_recall']:.3f} |"
         )
+    if report.get("ragas"):
+        lines += [
+            "",
+            "## Ragas judge metrics",
+            "",
+            f"Scored {report['ragas']['scored']} answered questions.",
+            "",
+            "| Metric | Score |",
+            "|---|---|",
+        ]
+        lines.extend(
+            f"| {metric.replace('_', ' ').title()} | {score:.3f} |"
+            for metric, score in report["ragas"]["metrics"].items()
+        )
     lines += ["", f"## Failures ({report['failure_count']})", ""]
     if not report["failures"]:
         lines.append("No failures below threshold.")
@@ -498,6 +579,7 @@ def main() -> None:
     parser.add_argument("--k", type=int, default=None)
     parser.add_argument("--no-rerank", action="store_true")
     parser.add_argument("--no-guardrails", action="store_true")
+    parser.add_argument("--ragas", action="store_true", help="run opt-in LLM-judge metrics (uses Groq tokens)")
     parser.add_argument("--pause", type=float, default=1.0, help="seconds between questions (free-tier rate limits)")
     args = parser.parse_args()
 
@@ -513,11 +595,15 @@ def main() -> None:
         use_rerank=False if args.no_rerank else None,
         use_guardrails=False if args.no_guardrails else None,
         pause_seconds=args.pause,
+        use_ragas=args.ragas,
     )
-    print(json.dumps({
+    summary = {
         k: report[k]
         for k in ("n_questions", "answered", "error_count", "metrics", "latency_ms", "failure_count")
-    }, indent=2))
+    }
+    if report.get("ragas"):
+        summary["ragas"] = report["ragas"]
+    print(json.dumps(summary, indent=2))
 
 
 if __name__ == "__main__":

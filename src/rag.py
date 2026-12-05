@@ -325,6 +325,7 @@ def query_rag(
     max_tokens: int | None = None,
     use_rerank: bool | None = None,
     use_guardrails: bool | None = None,
+    use_llm: bool = True,
 ) -> dict[str, Any]:
     """Answer a question with hybrid retrieval, guardrails and Groq generation."""
     started = time.time()
@@ -374,6 +375,9 @@ def query_rag(
     if direct is not None:
         answer = direct["answer"]
         diagnostics["answer_path"] = f"analytics:{direct.get('kind')}"
+    elif not use_llm:
+        answer = ""
+        diagnostics["answer_path"] = "retrieval_only"
     else:
         diagnostics["answer_path"] = "llm"
         try:
@@ -387,7 +391,11 @@ def query_rag(
                 else "I could not generate an answer right now. Check the Groq API key and connectivity."
             )
 
-    output_guard = guardrails.check_output(answer, context, hits) if use_guardrails and not error_message else None
+    output_guard = (
+        guardrails.check_output(answer, context, hits)
+        if use_guardrails and not error_message and answer
+        else None
+    )
     if output_guard is not None:
         diagnostics["output_guardrail"] = output_guard
         if not output_guard["grounded"]:

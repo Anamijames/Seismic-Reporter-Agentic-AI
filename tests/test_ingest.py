@@ -1,4 +1,6 @@
 """Ingestion + analytics tests: the KML feed must produce real, structured data."""
+import xml.etree.ElementTree as ET
+
 from src import analytics, kml_feed
 
 
@@ -83,3 +85,20 @@ def test_run_ingest_writes_documents(tmp_path):
     assert count > 0
     with open(path, "r", encoding="utf-8") as handle:
         assert handle.readline().strip().startswith("{")
+
+
+def test_parser_handles_negative_magnitude_depth_and_event_type():
+    placemark = ET.fromstring(
+        '<Placemark xmlns="http://www.opengis.net/kml/2.2" id="us-test">'
+        "<name>M -0.5 Explosion - 5 km west of Test City</name>"
+        "<description><![CDATA[<dt>Depth</dt><dd>-0.72 km</dd>]]></description>"
+        "</Placemark>"
+    )
+
+    meta = kml_feed._parse_placemark(placemark)
+
+    assert meta is not None
+    assert meta["mag"] == -0.5
+    assert meta["event_type"] == "explosion"
+    assert meta["place"] == "5 km west of Test City"
+    assert meta["depth_km"] == -0.72

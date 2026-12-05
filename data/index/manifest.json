@@ -10,7 +10,12 @@
     "avgdl": 66.83
   },
   "provenance": {
-    "source": "repair",
-    "reason": "doc/vector mismatch"
+    "source": "live",
+    "reason": "doc/vector mismatch",
+    "target": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_month_age.kml",
+    "loaded_at": 1796474263,
+    "feed_updated": "2026-12-05 12:37:23",
+    "doc_count": 10075,
+    "parse_seconds": 0.57
   }
 }

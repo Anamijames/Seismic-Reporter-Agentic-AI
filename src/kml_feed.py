@@ -32,12 +32,14 @@ KML_NS = "{http://www.opengis.net/kml/2.2}"
 
 _TIME_RE = re.compile(r"<dt>Time</dt>\s*<dd>([^<]+)</dd>")
 _LOCATION_RE = re.compile(r"<dt>Location</dt>\s*<dd>([^<]+)</dd>")
-_DEPTH_RE = re.compile(r"<dt>Depth</dt>\s*<dd>([\d.]+)\s*km")
+_DEPTH_RE = re.compile(r"<dt>Depth</dt>\s*<dd>(-?[\d.]+)\s*km")
 _PAGER_RE = re.compile(r'pager-(green|yellow|orange|red)[^>]*>\s*PAGER', re.IGNORECASE)
 _SHAKEMAP_RE = re.compile(r'mmi-([IVX]+)"[^>]*>\s*ShakeMap', re.IGNORECASE)
 _DYFI_REPORTS_RE = re.compile(r"maximum reported intensity \((\d+) reports?\)", re.IGNORECASE)
 _DYFI_INTENSITY_RE = re.compile(r'mmi-([IVX]+)"[^>]*title="Did You Feel It', re.IGNORECASE)
-_TITLE_RE = re.compile(r"^\s*M\s*([\d.]+)\s*-\s*(.+?)\s*$")
+_TITLE_RE = re.compile(
+    r"^\s*M\s*(-?\d+(?:\.\d+)?|\?)(?:\s+([A-Za-z][A-Za-z ]*?))?\s*-\s*(.+?)\s*$"
+)
 _UPDATED_RE = re.compile(r"Updated\s+(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})\s*UTC")
 _CITY_RE = re.compile(r"^\s*([\d.]+)\s*km\s+(.+?)\s+of\s+(.+?)\s*$", re.IGNORECASE)
 _COORD_DEG_RE = re.compile(r"(-?[\d.]+)&deg;([NSEW])")
@@ -183,12 +185,15 @@ def _parse_placemark(elem: ET.Element) -> dict[str, Any] | None:
     mag: float | None = None
     place = ""
     title_match = _TITLE_RE.match(title)
+    event_type = "earthquake"
     if title_match:
         try:
             mag = float(title_match.group(1))
         except ValueError:
             mag = None
-        place = title_match.group(2)
+        if title_match.group(2):
+            event_type = title_match.group(2).strip().lower()
+        place = title_match.group(3)
     if not place:
         place = title
 
@@ -235,6 +240,7 @@ def _parse_placemark(elem: ET.Element) -> dict[str, Any] | None:
     meta = {
         "id": event_id,
         "title": title,
+        "event_type": event_type,
         "place": place,
         "region": _region(place),
         "mag": mag,
@@ -261,7 +267,7 @@ def _document_text(meta: dict[str, Any]) -> str:
     depth = meta.get("depth_km")
     depth_line = f"{depth:.1f} km" if isinstance(depth, (int, float)) else "unknown"
     lines = [
-        f"Earthquake {meta['id']}: {meta['title']}",
+        f"{meta.get('event_type', 'earthquake').title()} {meta['id']}: {meta['title']}",
         f"Magnitude: {mag_line}",
         f"Location: {meta['place']} ({meta['coordinates']})",
         f"Region: {meta['region']}",

@@ -4,8 +4,7 @@
 [![CI](https://github.com/Anamijames/Seismic-Reporter-Agentic-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/Anamijames/Seismic-Reporter-Agentic-AI/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 
-> **Live demo:** _replace the badge URL above with your Streamlit Community Cloud / Hugging Face Spaces URL
-> after the first deploy (`streamlit run app/streamlit_app.py` locally is identical)._
+> **Live demo:** [seismic-reporter.streamlit.app](https://seismic-reporter.streamlit.app/)
 
 A retrieval-augmented generation system that answers questions about the last month of global
 seismic activity, grounded in the **live USGS KML feed** (`all_month_age.kml`, ~10,000 events).
@@ -122,8 +121,8 @@ sequenceDiagram
 1. **Realtime ingestion** — `src/kml_feed.py` downloads the same KML endpoint the bundled
    `all_month_age.kml` was generated from (`KML_SOURCE_URL`), caches it for offline runs and
    falls back to the local file. Every event is normalised into a readable document plus a
-   structured `meta` block: magnitude, place, region, UTC time (and epoch), depth, coordinates,
-   PAGER alert, ShakeMap MMI, DYFI report count and tsunami flag.
+   structured `meta` block: event type, magnitude, place, region, UTC time (and epoch), depth,
+   coordinates, PAGER alert, ShakeMap MMI, DYFI report count and tsunami flag.
 2. **Hybrid retrieval** — FAISS dense vectors (MiniLM-L6-v2) + Okapi BM25 over the same documents,
    combined with Reciprocal Rank Fusion.
 3. **Cross-encoder re-ranking** — `cross-encoder/ms-marco-MiniLM-L-6-v2` re-scores the fused
@@ -169,12 +168,12 @@ strings carry no meaning, so retrieval matched noise and answers were vague. The
 
 | Decision | Choice | Why |
 |---|---|---|
-| Vector store | **FAISS local index** | ~10k vectors rebuild in seconds on a laptop and need no server. pgvector/Qdrant become worthwhile past ~1M chunks or when multi-tenant filtering is needed; a managed Postgres would add latency and a monthly bill for a demo that must stay free to host. The loader is behind `load_index()/build_index()`, so swapping in pgvector is a single module change. |
+| Vector store | **FAISS local index** | ~10k vectors need no managed server, but a full CPU rebuild takes many minutes on this machine; incremental refresh avoids repeating that cost. pgvector/Qdrant become worthwhile when concurrent writers, multi-tenant filtering, or horizontal scaling are required. |
 | Keyword search | **Okapi BM25 implemented in ~60 lines** | Event ids (`us6000uee5`), station names and magnitude strings are exact-match signals BM25 nails and embeddings blur. `rank_bm25` would add a dependency for the same maths; the local implementation is testable and deterministic. |
 | Fusion | **Reciprocal Rank Fusion** | Dense L2 distances and BM25 scores are not comparable. RRF only needs ranks, needs no per-query score calibration, and is robust when one retriever returns nothing. |
 | Re-ranker | **Cross-encoder ms-marco-MiniLM-L-6** | Biggest single quality win per dollar: ~24 candidates, ~40 ms CPU, no API cost. Cohere Rerank is a drop-in upgrade when latency budget and a paid key exist (`RERANK_MODEL_NAME`). |
 | Guardrails | **Deterministic local rules + corpus-centroid scope check** | NeMo Guardrails/Llama Guard require an extra model call per request (latency, cost, hosted dependency) and produce non-reproducible evaluations. The rules here are inspectable, unit-tested and reproducible; the README states plainly they are not a trained classifier. |
-| Generation | **Groq Llama 3.1 8B, temperature 0.1** | Sub-second generation on a free tier. The system prompt forces evidence-only answers with event-id citations, which the output guard can then verify. |
+| Generation | **Groq `openai/gpt-oss-20b`, temperature 0.1** | The configured model is served through Groq's OpenAI-compatible API, with a fallback chain. The system prompt requires evidence-only answers and event-id citations, which the output guard checks. |
 | Numeric & ranking questions | **Computed in `src/analytics.py`, not generated** | Asked "how many M5+ events", the LLM answered "5" while the corpus held 170 — a confident hallucination no similarity score would catch. Counts, extremes, per-region totals and tsunami flags are now computed from structured metadata (`answer_path: analytics:*`), so the number cannot be invented. The LLM only writes prose when no deterministic answer exists. |
 | Budget | **$0/month** | FAISS on disk, local embeddings, Groq free tier, Streamlit Community Cloud free tier. No pgvector host, no Cohere subscription, no guardrail API. |
 
@@ -191,6 +190,10 @@ python -m src.evaluate --limit 60 --generator groq
 
 # offline/CI smoke run, no LLM calls
 python -m src.evaluate --limit 10 --generator extractive
+
+# opt-in Ragas judge (uses Groq tokens in addition to the deterministic metrics)
+pip install -r requirements-eval.txt
+python -m src.evaluate --limit 10 --generator groq --ragas
 ```
 
 Metrics are computed by `src/evaluate.py` and written to `data/eval/report.json` +
@@ -202,11 +205,16 @@ Metrics are computed by `src/evaluate.py` and written to `data/eval/report.json`
 - **Context recall** — fraction of ground-truth event ids and evidence facts present in the
   retrieved context.
 
-Errors (rate limits) and guard refusals are reported separately and excluded from the metric means:
+The default evaluator is deterministic and offline. The optional `--ragas` run adds independent
+LLM-judge faithfulness, answer-relevance and context-recall scores; it requires `requirements-eval.txt`
+and uses Groq tokens. Errors (rate limits) and guard refusals are reported separately and excluded from the metric means:
 scoring canned fallback text as "faithful" would flatter the system. `--pause` throttles the suite to
 stay inside the free tier.
 
 ### Results — 60 questions, live corpus, `--generator groq`
+
+> Snapshot from the checked-in report generated 2026-12-05 UTC; rerun after pipeline or corpus
+> changes before presenting these scores as current.
 
 | Metric | Score |
 |---|---|
@@ -317,6 +325,7 @@ source ids to `data/runtime/query_log.jsonl`, so a failing question can be repla
 ```text
 app/streamlit_app.py        Streamlit UI: chat, retrieval diagnostics, freshness, eval panel
 src/config.py               All env-driven settings in one place
+src/index_lock.py           Cross-process locking for shared index files
 src/kml_feed.py             KML fetch/parse/normalise (realtime ingestion)
 src/retrieval.py            FAISS + BM25 + RRF + cross-encoder re-ranking
 src/guardrails.py           Input/output guardrails

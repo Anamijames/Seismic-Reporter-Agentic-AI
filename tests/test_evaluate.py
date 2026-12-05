@@ -31,3 +31,35 @@ def test_answer_relevance_falls_back_to_overlap(monkeypatch):
 
     assert evaluate.answer_relevance("largest earthquake in Alaska", "The largest earthquake was in Alaska") > 0.5
     assert evaluate.answer_relevance("largest earthquake in Alaska", "") == 0.0
+
+
+def test_extractive_eval_does_not_call_the_llm(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+    from src import rag, retrieval
+
+    pair = {
+        "id": "qa-001",
+        "type": "depth_lookup",
+        "question": "How deep was the Alaska earthquake?",
+        "ground_truth": "10 km",
+        "evidence": ["10 km"],
+        "relevant_ids": ["us1"],
+    }
+    llm_flags = []
+    monkeypatch.setattr(evaluate, "load_qa_pairs", lambda: [pair])
+    monkeypatch.setattr(retrieval, "load_index", lambda: SimpleNamespace(docs=[]))
+    monkeypatch.setattr(
+        rag,
+        "query_rag",
+        lambda *args, use_llm=True, **kwargs: (
+            llm_flags.append(use_llm)
+            or {"answer": "", "sources": [], "diagnostics": {"latency_ms": 1}}
+        ),
+    )
+    monkeypatch.setattr(evaluate, "_extractive_answer", lambda *args: "The depth was 10 km.")
+    monkeypatch.setattr(evaluate, "answer_relevance", lambda *args: 1.0)
+
+    report = evaluate.run_eval(generator="extractive", report_path=str(tmp_path / "report.json"))
+
+    assert llm_flags == [False]
+    assert report["results"][0]["answer"] == "The depth was 10 km."
