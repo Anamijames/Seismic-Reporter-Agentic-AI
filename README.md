@@ -145,7 +145,7 @@ sequenceDiagram
 ## 2. What the system actually does
 
 1. **Realtime ingestion** — `src/kml_feed.py` downloads the same KML endpoint the bundled
-   `all_month_age.kml` was generated from (`KML_SOURCE_URL`), caches it for offline runs and
+   `all_month_age.kml` was generated from (`https://earthquake.usgs.gov/earthquakes/map/`), caches it for offline runs and
    falls back to the local file. Every event is normalised into a readable document plus a
    structured `meta` block: event type, magnitude, place, region, UTC time (and epoch), depth,
    coordinates, PAGER alert, ShakeMap MMI, DYFI report count and tsunami flag.
